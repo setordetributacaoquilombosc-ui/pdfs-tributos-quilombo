@@ -19,7 +19,9 @@
     .container {
       max-width: 470px;
       margin: 0 auto;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       padding: 22px 20px;
       border-radius: 16px;
       box-shadow: 0 12px 36px rgba(0,0,0,0.38);
@@ -45,7 +47,7 @@
       line-height: 1.45;
       margin: 0 0 18px;
       padding-bottom: 14px;
-      border-bottom: 1px solid #ddd;
+      border-bottom: 1px solid rgba(0,0,0,0.14);
     }
     .linha-login {
       display: flex;
@@ -77,28 +79,32 @@
       font-size: 15px;
       box-sizing: border-box;
     }
-    /* Campos transparentes na 1ª tela (senha) e na 2ª tela (busca) */
-    #loginBox input,
-    #painel input {
-      background: rgba(255, 255, 255, 0.22);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      border: 1.5px solid rgba(27, 94, 32, 0.65);
+    input[type="password"],
+    input[type="text"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent !important;
+      background-color: transparent !important;
+      border: 1.5px solid #1b5e20;
       color: #0b330f;
       font-weight: 700;
       outline: none;
-      transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    #loginBox input::placeholder,
-    #painel input::placeholder {
+    input[type="password"]::placeholder,
+    input[type="text"]::placeholder {
       color: rgba(11, 51, 15, 0.72);
       font-weight: 600;
     }
-    #loginBox input:focus,
-    #painel input:focus {
-      background: rgba(255, 255, 255, 0.42);
-      border-color: #1b5e20;
-      box-shadow: 0 0 0 3px rgba(27, 94, 32, 0.18);
+    input[type="password"]:focus,
+    input[type="text"]:focus {
+      background: rgba(255, 255, 255, 0.18) !important;
+      box-shadow: 0 0 0 3px rgba(27, 94, 32, 0.22);
+    }
+    input:-webkit-autofill,
+    input:-webkit-autofill:focus {
+      -webkit-box-shadow: 0 0 0 1000px rgba(255, 255, 255, 0.08) inset !important;
+      -webkit-text-fill-color: #0b330f !important;
+      transition: background-color 9999s ease-in-out 0s;
     }
     button {
       background-color: #1b5e20;
@@ -115,7 +121,7 @@
     .btn-sec { background-color: #2e7d32; padding: 8px 12px; font-size: 13px; }
     .erro {
       color: #b71c1c;
-      background: #ffebee;
+      background: rgba(255, 235, 238, 0.9);
       padding: 10px 12px;
       border-radius: 8px;
       font-weight: 700;
@@ -132,8 +138,8 @@
       align-items: center;
       gap: 12px;
       flex-wrap: wrap;
-      background: rgba(244, 248, 244, 0.88);
-      border: 1px solid #c8e6c9;
+      background: rgba(244, 248, 244, 0.72);
+      border: 1px solid rgba(27, 94, 32, 0.35);
       border-radius: 10px;
       padding: 12px 14px;
     }
@@ -146,7 +152,7 @@
 <body>
   <div class="container" id="caixaPrincipal">
     <h2>Declarações de Dados Cadastrais Preenchidas - Setor de Tributos - Quilombo - SC</h2>
-    <p class="sub">Para acessar as declarações de dados cadastrais dos contribuintes, favor informar a senha de acesso no campo abaixo:</p>
+    <p class="sub" id="subLogin">Para acessar as declarações de dados cadastrais dos contribuintes, favor informar a senha de acesso no campo abaixo:</p>
 
     <div id="erro" class="erro"></div>
 
@@ -201,6 +207,7 @@
       btn.innerText = "Acessar";
       if (ok) {
         document.getElementById("loginBox").style.display = "none";
+        document.getElementById("subLogin").style.display = "none";
         document.getElementById("painel").style.display = "block";
         document.getElementById("caixaPrincipal").classList.add("amplo");
       }
@@ -210,6 +217,7 @@
       senhaAtual = "";
       document.getElementById("senha").value = "";
       document.getElementById("painel").style.display = "none";
+      document.getElementById("subLogin").style.display = "block";
       document.getElementById("loginBox").style.display = "block";
       document.getElementById("caixaPrincipal").classList.remove("amplo");
       document.getElementById("lista").innerHTML = "";
