@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Consulta de PDFs — Setor de Tributos</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #1b5e20; margin: 0; padding: 25px 15px; color: #000; min-height: 100dvh; }
+    .container { max-width: 760px; margin: 0 auto; background: rgba(255, 255, 255, 0.94); padding: 26px; border-radius: 16px; box-shadow: 0 12px 36px rgba(0,0,0,0.32); border-top: 8px solid #1b5e20; }
+    h2 { color: #0b330f; text-align: center; margin: 0 0 6px; font-size: 24px; font-weight: 800; }
+    p.sub { text-align: center; color: #222; font-weight: 600; font-size: 14px; margin: 0 0 22px; padding-bottom: 14px; border-bottom: 1px solid #ddd; }
+    .linha { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    input { flex: 1; min-width: 200px; padding: 12px; border: 1px solid #bbb; border-radius: 8px; font-size: 15px; box-sizing: border-box; }
+    button { background-color: #1b5e20; color: #fff; padding: 12px 18px; border: none; border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer; }
+    button:hover { background-color: #144718; }
+    button:disabled { background-color: #9e9e9e; cursor: not-allowed; }
+    .btn-sec { background-color: #2e7d32; padding: 8px 12px; font-size: 13px; }
+    .erro { color: #b71c1c; background: #ffebee; padding: 10px 12px; border-radius: 8px; font-weight: 700; display: none; margin-bottom: 14px; }
+    #painel { display: none; }
+    .lista { margin-top: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .item { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; background: #f4f8f4; border: 1px solid #c8e6c9; border-radius: 10px; padding: 12px 14px; }
+    .nome { font-weight: 800; color: #0b330f; word-break: break-word; }
+    .meta { font-size: 12px; color: #444; margin-top: 3px; }
+    .acoes { display: flex; gap: 8px; }
+    .vazio { text-align: center; color: #444; padding: 20px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Central de PDFs — Tributos</h2>
+    <p class="sub">Consulta rápida dos arquivos da pasta do Drive (Quilombo/SC)</p>
+
+    <div id="erro" class="erro"></div>
+
+    <div id="loginBox">
+      <div class="linha">
+        <input type="password" id="senha" placeholder="Digite a senha da equipe" onkeydown="if(event.key==='Enter') entrar()">
+        <button id="btnEntrar" onclick="entrar()">Acessar</button>
+      </div>
+    </div>
+
+    <div id="painel">
+      <div class="linha">
+        <input type="text" id="busca" placeholder="Buscar por nome, CPF, CNPJ ou ano..." oninput="filtrarDebounced()">
+        <button onclick="carregarLista()">Atualizar</button>
+        <button class="btn-sec" onclick="sair()">Sair</button>
+      </div>
+      <div id="contador" class="meta"></div>
+      <div id="lista" class="lista"></div>
+    </div>
+  </div>
+
+  <script>
+    const URL_API_PDF = "https://script.google.com/macros/s/AKfycbwpN7GHcODkFITJmrLmNE2N2OEr8wwesAMHA8qCH0NHBuu3ghA50swqM-N_CpNgeWWo/exec";
+    let senhaAtual = "";
+    let timerBusca = null;
+
+    function mostrarErro(msg) {
+      const el = document.getElementById("erro");
+      el.innerText = msg;
+      el.style.display = msg ? "block" : "none";
+    }
+
+    async function chamarApi(payload) {
+      const res = await fetch(URL_API_PDF, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      return await res.json();
+    }
+
+    async function entrar() {
+      const senha = document.getElementById("senha").value.trim();
+      if (!senha) return mostrarErro("Informe a senha.");
+      mostrarErro("");
+      const btn = document.getElementById("btnEntrar");
+      btn.disabled = true;
+      btn.innerText = "Entrando...";
+      senhaAtual = senha;
+      const ok = await carregarLista();
+      btn.disabled = false;
+      btn.innerText = "Acessar";
+      if (ok) {
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("painel").style.display = "block";
+      }
+    }
+
+    function sair() {
+      senhaAtual = "";
+      document.getElementById("senha").value = "";
+      document.getElementById("painel").style.display = "none";
+      document.getElementById("loginBox").style.display = "block";
+      document.getElementById("lista").innerHTML = "";
+    }
+
+    function filtrarDebounced() {
+      clearTimeout(timerBusca);
+      timerBusca = setTimeout(carregarLista, 300);
+    }
+
+    async function carregarLista() {
+      const busca = document.getElementById("busca").value.trim();
+      const listaEl = document.getElementById("lista");
+      listaEl.innerHTML = '<div class="vazio">Carregando PDFs...</div>';
+      try {
+        const dados = await chamarApi({ acao: "listar", senha: senhaAtual, busca });
+        if (!dados.ok) {
+          mostrarErro(dados.erro || "Falha ao carregar.");
+          listaEl.innerHTML = "";
+          return false;
+        }
+        renderizarLista(dados.arquivos || []);
+        return true;
+      } catch (err) {
+        mostrarErro("Erro de conexão: " + err.message);
+        listaEl.innerHTML = "";
+        return false;
+      }
+    }
+
+    function renderizarLista(arquivos) {
+      const listaEl = document.getElementById("lista");
+      document.getElementById("contador").innerText = `${arquivos.length} PDF(s) encontrado(s)`;
+      if (!arquivos.length) {
+        listaEl.innerHTML = '<div class="vazio">Nenhum PDF encontrado para esse filtro.</div>';
+        return;
+      }
+      listaEl.innerHTML = arquivos.map(arq => `
+        <div class="item">
+          <div>
+            <div class="nome">${escapeHtml(arq.nome)}</div>
+            <div class="meta">Atualizado: ${escapeHtml(arq.atualizadoEm)} • ${arq.tamanhoKb} KB</div>
+          </div>
+          <div class="acoes">
+            <button class="btn-sec" onclick="abrirOuBaixar('${arq.id}', '${escapeJs(arq.nome)}', true)">👁️ Abrir</button>
+            <button class="btn-sec" onclick="abrirOuBaixar('${arq.id}', '${escapeJs(arq.nome)}', false)">⬇️ Baixar</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function abrirOuBaixar(id, nome, abrirEmAba) {
+      mostrarErro("");
+      try {
+        const dados = await chamarApi({ acao: "baixar", senha: senhaAtual, id });
+        if (!dados.ok || !dados.base64) {
+          return mostrarErro(dados.erro || "Não foi possível obter o PDF.");
+        }
+        const bin = atob(dados.base64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const blob = new Blob([bytes], { type: "application/pdf" });
+        const url = URL.createObjectURL(blob);
+
+        if (abrirEmAba) {
+          window.open(url, "_blank");
+        } else {
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = nome.toLowerCase().endsWith(".pdf") ? nome : nome + ".pdf";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+        }
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
+      } catch (err) {
+        mostrarErro("Erro ao baixar PDF: " + err.message);
+      }
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+    function escapeJs(s) {
+      return String(s).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    }
+  </script>
+</body>
+</html>
