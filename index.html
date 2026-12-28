@@ -59,13 +59,35 @@
       flex-wrap: wrap;
       margin-bottom: 8px;
     }
-    .linha-login input {
+    .campo-senha {
+      position: relative;
+      display: flex;
+      align-items: center;
       width: 240px;
       max-width: 100%;
-      padding: 10px 12px;
+    }
+    .campo-senha input {
+      width: 100%;
+      padding: 10px 42px 10px 12px;
       border-radius: 8px;
       font-size: 14.5px;
       box-sizing: border-box;
+    }
+    .btn-olho {
+      position: absolute;
+      right: 6px;
+      background: transparent !important;
+      border: none !important;
+      padding: 4px 6px;
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+      color: rgba(255, 255, 255, 0.92);
+      box-shadow: none;
+    }
+    .btn-olho:hover {
+      background: rgba(255, 255, 255, 0.14) !important;
+      border-radius: 6px;
     }
     .linha {
       display: flex;
@@ -82,6 +104,7 @@
       box-sizing: border-box;
     }
     #loginBox input[type="password"],
+    #loginBox input[type="text"],
     #painel input[type="text"] {
       -webkit-appearance: none;
       appearance: none;
@@ -92,13 +115,17 @@
       font-weight: 700;
       outline: none;
     }
-    #loginBox input[type="password"]::placeholder,
-    #painel input[type="text"]::placeholder {
+    #loginBox input::-ms-reveal,
+    #loginBox input::-ms-clear {
+      display: none;
+    }
+    #loginBox input::placeholder,
+    #painel input::placeholder {
       color: rgba(255, 255, 255, 0.85);
       font-weight: 600;
     }
-    #loginBox input[type="password"]:focus,
-    #painel input[type="text"]:focus {
+    #loginBox input:focus,
+    #painel input:focus {
       background: rgba(255, 255, 255, 0.18) !important;
       border-color: #ffffff !important;
       box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.22);
@@ -162,7 +189,10 @@
 
     <div id="loginBox">
       <div class="linha-login">
-        <input type="password" id="senha" placeholder="Senha de acesso" onkeydown="if(event.key==='Enter') entrar()">
+        <div class="campo-senha">
+          <input type="password" id="senha" placeholder="Senha de acesso" autocomplete="current-password" onkeydown="if(event.key==='Enter') entrar()">
+          <button type="button" class="btn-olho" id="btnOlho" aria-label="Mostrar ou ocultar senha" onclick="alternarSenha()">👁️</button>
+        </div>
         <button id="btnEntrar" onclick="entrar()">Acessar</button>
       </div>
     </div>
@@ -182,6 +212,15 @@
     const URL_API_PDF = "https://script.google.com/macros/s/AKfycbwpN7GHcODkFITJmrLmNE2N2OEr8wwesAMHA8qCH0NHBuu3ghA50swqM-N_CpNgeWWo/exec";
     let senhaAtual = "";
     let timerBusca = null;
+
+    function alternarSenha() {
+      const input = document.getElementById("senha");
+      const btn = document.getElementById("btnOlho");
+      const mostrar = input.type === "password";
+      input.type = mostrar ? "text" : "password";
+      btn.innerText = mostrar ? "🙈" : "👁️";
+      input.focus();
+    }
 
     function mostrarErro(msg) {
       const el = document.getElementById("erro");
@@ -219,7 +258,10 @@
 
     function sair() {
       senhaAtual = "";
-      document.getElementById("senha").value = "";
+      const input = document.getElementById("senha");
+      input.value = "";
+      input.type = "password";
+      document.getElementById("btnOlho").innerText = "👁️";
       document.getElementById("painel").style.display = "none";
       document.getElementById("subLogin").style.display = "block";
       document.getElementById("loginBox").style.display = "block";
