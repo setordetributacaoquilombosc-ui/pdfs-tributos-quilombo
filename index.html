@@ -76,18 +76,29 @@
     .btn-olho {
       position: absolute;
       right: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       background: transparent !important;
       border: none !important;
-      padding: 4px 6px;
-      font-size: 16px;
+      padding: 5px;
       line-height: 1;
       cursor: pointer;
-      color: rgba(255, 255, 255, 0.92);
+      color: rgba(255, 255, 255, 0.9);
       box-shadow: none;
     }
     .btn-olho:hover {
       background: rgba(255, 255, 255, 0.14) !important;
       border-radius: 6px;
+    }
+    .btn-olho svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
     .linha {
       display: flex;
@@ -191,7 +202,12 @@
       <div class="linha-login">
         <div class="campo-senha">
           <input type="password" id="senha" placeholder="Senha de acesso" autocomplete="current-password" onkeydown="if(event.key==='Enter') entrar()">
-          <button type="button" class="btn-olho" id="btnOlho" aria-label="Mostrar ou ocultar senha" onclick="alternarSenha()">👁️</button>
+          <button type="button" class="btn-olho" id="btnOlho" aria-label="Mostrar ou ocultar senha" onclick="alternarSenha()">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </button>
         </div>
         <button id="btnEntrar" onclick="entrar()">Acessar</button>
       </div>
@@ -210,6 +226,8 @@
 
   <script>
     const URL_API_PDF = "https://script.google.com/macros/s/AKfycbwpN7GHcODkFITJmrLmNE2N2OEr8wwesAMHA8qCH0NHBuu3ghA50swqM-N_CpNgeWWo/exec";
+    const ICONE_OLHO_ABERTO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>';
+    const ICONE_OLHO_FECHADO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a21.77 21.77 0 0 1 5.06-5.94"></path><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>';
     let senhaAtual = "";
     let timerBusca = null;
 
@@ -218,7 +236,7 @@
       const btn = document.getElementById("btnOlho");
       const mostrar = input.type === "password";
       input.type = mostrar ? "text" : "password";
-      btn.innerText = mostrar ? "🙈" : "👁️";
+      btn.innerHTML = mostrar ? ICONE_OLHO_FECHADO : ICONE_OLHO_ABERTO;
       input.focus();
     }
 
@@ -261,7 +279,7 @@
       const input = document.getElementById("senha");
       input.value = "";
       input.type = "password";
-      document.getElementById("btnOlho").innerText = "👁️";
+      document.getElementById("btnOlho").innerHTML = ICONE_OLHO_ABERTO;
       document.getElementById("painel").style.display = "none";
       document.getElementById("subLogin").style.display = "block";
       document.getElementById("loginBox").style.display = "block";
