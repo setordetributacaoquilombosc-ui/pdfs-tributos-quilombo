@@ -215,7 +215,7 @@
 
     <div id="painel">
       <div class="linha">
-        <input type="text" id="busca" placeholder="Buscar por nome, CPF, CNPJ ou ano..." oninput="filtrarDebounced()">
+        <input type="text" id="busca" placeholder="Buscar por nome, CPF ou CNPJ..." oninput="filtrarDebounced()">
         <button onclick="carregarLista()">Atualizar</button>
         <button class="btn-sec" onclick="sair()">Sair</button>
       </div>
@@ -230,6 +230,7 @@
     const ICONE_OLHO_FECHADO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a21.77 21.77 0 0 1 5.06-5.94"></path><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>';
     let senhaAtual = "";
     let timerBusca = null;
+    let todosArquivos = [];
 
     function alternarSenha() {
       const input = document.getElementById("senha");
@@ -276,6 +277,7 @@
 
     function sair() {
       senhaAtual = "";
+      todosArquivos = [];
       const input = document.getElementById("senha");
       input.value = "";
       input.type = "password";
@@ -287,23 +289,67 @@
       document.getElementById("lista").innerHTML = "";
     }
 
+    function normalizarTexto(s) {
+      return String(s || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim();
+    }
+
+    function apenasDigitos(s) {
+      return String(s || "").replace(/\D/g, "");
+    }
+
+    function filtrarArquivos(arquivos, termo) {
+      const limpo = normalizarTexto(termo);
+      if (!limpo) return arquivos;
+      const digitosBusca = apenasDigitos(termo);
+
+      return arquivos.filter(arq => {
+        const camposTexto = [
+          arq.nome,
+          arq.contribuinte,
+          arq.razaoSocial,
+          arq.cpf,
+          arq.cnpj,
+          arq.documento
+        ].map(normalizarTexto).join(" ");
+
+        const bateTexto = camposTexto.includes(limpo);
+        const digitosItem = [
+          arq.nome,
+          arq.cpf,
+          arq.cnpj,
+          arq.documento
+        ].map(apenasDigitos).join(" ");
+
+        const bateDocumento = digitosBusca.length > 0 && digitosItem.includes(digitosBusca);
+        return bateTexto || bateDocumento;
+      });
+    }
+
     function filtrarDebounced() {
       clearTimeout(timerBusca);
-      timerBusca = setTimeout(carregarLista, 300);
+      timerBusca = setTimeout(() => {
+        const termo = document.getElementById("busca").value.trim();
+        renderizarLista(filtrarArquivos(todosArquivos, termo));
+      }, 150);
     }
 
     async function carregarLista() {
-      const busca = document.getElementById("busca").value.trim();
+      const termo = document.getElementById("busca").value.trim();
       const listaEl = document.getElementById("lista");
       listaEl.innerHTML = '<div class="vazio">Carregando PDFs...</div>';
       try {
-        const dados = await chamarApi({ acao: "listar", senha: senhaAtual, busca });
+        const dados = await chamarApi({ acao: "listar", senha: senhaAtual, busca: "" });
         if (!dados.ok) {
           mostrarErro(dados.erro || "Falha ao carregar.");
           listaEl.innerHTML = "";
           return false;
         }
-        renderizarLista(dados.arquivos || []);
+        todosArquivos = dados.arquivos || [];
+        renderizarLista(filtrarArquivos(todosArquivos, termo));
         return true;
       } catch (err) {
         mostrarErro("Erro de conexão: " + err.message);
@@ -319,18 +365,21 @@
         listaEl.innerHTML = '<div class="vazio">Nenhum PDF encontrado para esse filtro.</div>';
         return;
       }
-      listaEl.innerHTML = arquivos.map(arq => `
-        <div class="item">
-          <div>
-            <div class="nome">${escapeHtml(arq.nome)}</div>
-            <div class="meta">Atualizado: ${escapeHtml(arq.atualizadoEm)} • ${arq.tamanhoKb} KB</div>
+      listaEl.innerHTML = arquivos.map(arq => {
+        const docExtra = [arq.cpf, arq.cnpj, arq.documento].filter(Boolean).join(" • ");
+        return `
+          <div class="item">
+            <div>
+              <div class="nome">${escapeHtml(arq.nome)}</div>
+              <div class="meta">Atualizado: ${escapeHtml(arq.atualizadoEm)} • ${arq.tamanhoKb} KB${docExtra ? ` • ${escapeHtml(docExtra)}` : ""}</div>
+            </div>
+            <div class="acoes">
+              <button class="btn-sec" onclick="abrirOuBaixar('${arq.id}', '${escapeJs(arq.nome)}', true)">👁️ Abrir</button>
+              <button class="btn-sec" onclick="abrirOuBaixar('${arq.id}', '${escapeJs(arq.nome)}', false)">⬇️ Baixar</button>
+            </div>
           </div>
-          <div class="acoes">
-            <button class="btn-sec" onclick="abrirOuBaixar('${arq.id}', '${escapeJs(arq.nome)}', true)">👁️ Abrir</button>
-            <button class="btn-sec" onclick="abrirOuBaixar('${arq.id}', '${escapeJs(arq.nome)}', false)">⬇️ Baixar</button>
-          </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
     async function abrirOuBaixar(id, nome, abrirEmAba) {
