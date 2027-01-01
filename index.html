@@ -20,7 +20,7 @@
       --info-banner: #1f6f39;
     }
 
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -61,8 +61,8 @@
       font-weight: 600;
       text-align: center;
     }
-    .banner.erro { display: block; background: var(--danger-banner); color: #fff; }
-    .banner.info { display: block; background: var(--info-banner); color: #fff; }
+    .banner.erro.visivel { display: block; background: var(--danger-banner); color: #fff; }
+    .banner.info.visivel { display: block; background: var(--info-banner); color: #fff; }
 
     .login-box, .toolbar, .batch-bar, .list {
       display: flex;
@@ -100,6 +100,7 @@
       cursor: pointer;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
       transition: background 0.15s ease, opacity 0.15s ease;
     }
@@ -204,8 +205,8 @@
   <div class="container">
     <h1>Declarações de Dados Cadastrais Preenchidas - Setor de Tributos - Quilombo - SC</h1>
 
-    <div id="bannerErro" class="banner erro"></div>
-    <div id="bannerInfo" class="banner info"></div>
+    <div id="bannerErro" class="banner erro" role="alert"></div>
+    <div id="bannerInfo" class="banner info" role="status"></div>
 
     <div id="telaLogin" class="login-box">
       <input id="inputSenha" type="password" placeholder="Digite a senha do painel" autocomplete="current-password" />
@@ -270,24 +271,22 @@
 
     function mostrarErro(msg) {
       el.bannerErro.textContent = msg;
-      el.bannerErro.classList.add("erro");
-      el.bannerErro.style.display = "block";
+      el.bannerErro.classList.add("visivel");
     }
 
     function limparErro() {
       el.bannerErro.textContent = "";
-      el.bannerErro.style.display = "none";
+      el.bannerErro.classList.remove("visivel");
     }
 
     function mostrarInfo(msg) {
       el.bannerInfo.textContent = msg;
-      el.bannerInfo.classList.add("info");
-      el.bannerInfo.style.display = "block";
+      el.bannerInfo.classList.add("visivel");
     }
 
     function limparInfo() {
       el.bannerInfo.textContent = "";
-      el.bannerInfo.style.display = "none";
+      el.bannerInfo.classList.remove("visivel");
     }
 
     async function chamarApi(payload) {
