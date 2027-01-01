@@ -176,6 +176,16 @@
       background-color: rgba(18, 102, 54, 0.96);
       border-color: rgba(255, 255, 255, 0.45);
     }
+    .btn-excluir-sel {
+      padding: 6px 12px;
+      font-size: 12.5px;
+      border-radius: 6px;
+      background-color: rgba(158, 27, 27, 0.94);
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+    .btn-excluir-sel:hover {
+      background-color: #7f1212;
+    }
     #loginBox input[type="password"],
     #loginBox input[type="text"],
     #painel input[type="text"] {
@@ -226,7 +236,6 @@
     button:hover { background-color: #144718; }
     button:disabled { background-color: #9e9e9e; cursor: not-allowed; }
     .btn-sec { background-color: rgba(46, 125, 50, 0.85); padding: 8px 12px; font-size: 13px; }
-    .btn-lote { background-color: rgba(20, 90, 50, 0.94); padding: 10px 13px; font-size: 13.5px; }
     .btn-selecionar { background-color: rgba(38, 108, 66, 0.9); padding: 10px 13px; font-size: 13.5px; }
     .btn-selecionar.ativo { background-color: rgba(13, 71, 38, 0.98); border-color: #ffffff; }
     .erro {
@@ -321,7 +330,6 @@
       <div class="linha">
         <input type="text" id="busca" placeholder="Buscar por nome, CPF ou CNPJ..." oninput="filtrarDebounced()">
         <button type="button" onclick="carregarLista()">Atualizar</button>
-        <button type="button" class="btn-lote" id="btnBaixarLote" onclick="baixarLoteTodos()">📦 Baixar lote</button>
         <button type="button" class="btn-selecionar" id="btnSelecionar" onclick="alternarModoSelecao()">☑️ Selecionar arquivos</button>
         <button type="button" class="btn-sec" onclick="sair()">Sair</button>
       </div>
@@ -331,7 +339,8 @@
         <div class="barra-selecao-acoes">
           <button type="button" class="btn-mini" onclick="selecionarTodosVisiveis(true)">Marcar todos</button>
           <button type="button" class="btn-mini" onclick="selecionarTodosVisiveis(false)">Limpar</button>
-          <button type="button" class="btn-baixar-sel" id="btnBaixarSelecionados" onclick="baixarSelecionados()">⬇️ Baixar selecionados</button>
+          <button type="button" class="btn-baixar-sel" id="btnBaixarSelecionados" onclick="baixarSelecionados()">⬇️ Baixar arquivos</button>
+          <button type="button" class="btn-excluir-sel" id="btnExcluirSelecionados" onclick="excluirSelecionados()">🗑️ Excluir selecionados</button>
         </div>
       </div>
       <div id="lista" class="lista"></div>
@@ -348,7 +357,7 @@
     let arquivosVisiveis = [];
     let selecionadosIds = new Set();
     let modoSelecao = false;
-    let processandoDownload = false;
+    let processandoAcao = false;
 
     function alternarSenha() {
       const input = document.getElementById("senha");
@@ -601,26 +610,30 @@
       }
     }
 
-    async function executarFilaDownload(alvo, rotulo) {
-      if (processandoDownload) return;
-      mostrarErro("");
+    function obterSelecionados() {
+      return todosArquivos.filter(arq => selecionadosIds.has(String(arq.id)));
+    }
 
-      if (!alvo.length) {
-        return mostrarErro("Nenhum PDF encontrado para baixar.");
+    async function baixarSelecionados() {
+      if (processandoAcao) return;
+      mostrarErro("");
+      const marcados = obterSelecionados();
+      if (!marcados.length) {
+        return mostrarErro("Marque pelo menos um PDF para baixar.");
       }
 
-      processandoDownload = true;
-      const btnLote = document.getElementById("btnBaixarLote");
+      processandoAcao = true;
       const btnSel = document.getElementById("btnBaixarSelecionados");
-      btnLote.disabled = true;
+      const btnExc = document.getElementById("btnExcluirSelecionados");
       btnSel.disabled = true;
+      btnExc.disabled = true;
 
       let concluidos = 0;
       let falhas = 0;
 
-      for (let i = 0; i < alvo.length; i++) {
-        const arq = alvo[i];
-        mostrarStatusLote(`${rotulo}: ${i + 1} de ${alvo.length} (${arq.nome})...`);
+      for (let i = 0; i < marcados.length; i++) {
+        const arq = marcados[i];
+        mostrarStatusLote(`Baixando selecionados: ${i + 1} de ${marcados.length} (${arq.nome})...`);
         try {
           const blob = await buscarPdfBlob(arq.id);
           dispararDownloadBlob(blob, arq.nome);
@@ -628,32 +641,65 @@
         } catch (_) {
           falhas++;
         }
-        if (i < alvo.length - 1) {
+        if (i < marcados.length - 1) {
           await new Promise(r => setTimeout(r, 350));
         }
       }
 
-      processandoDownload = false;
-      btnLote.disabled = false;
+      processandoAcao = false;
       btnSel.disabled = false;
-
-      if (falhas > 0) {
-        mostrarStatusLote(`${rotulo} concluído: ${concluidos} baixado(s), ${falhas} com falha.`);
-      } else {
-        mostrarStatusLote(`${rotulo} concluído: ${concluidos} PDF(s) enviado(s) para download.`);
-      }
+      btnExc.disabled = false;
+      mostrarStatusLote(`Download concluído: ${concluidos} enviado(s)${falhas ? `, ${falhas} com falha` : ""}.`);
     }
 
-    function baixarLoteTodos() {
-      executarFilaDownload(arquivosVisiveis, "Baixando lote (todos)");
-    }
-
-    function baixarSelecionados() {
-      const marcados = arquivosVisiveis.filter(arq => selecionadosIds.has(String(arq.id)));
+    async function excluirSelecionados() {
+      if (processandoAcao) return;
+      mostrarErro("");
+      const marcados = obterSelecionados();
       if (!marcados.length) {
-        return mostrarErro("Marque pelo menos um PDF para baixar os selecionados.");
+        return mostrarErro("Marque pelo menos um PDF para excluir.");
       }
-      executarFilaDownload(marcados, "Baixando selecionados");
+
+      const ok = confirm(
+        `Excluir ${marcados.length} PDF(s) selecionado(s) da lista, da pasta no Google Drive e da planilha?\nEssa ação não pode ser desfeita pelo painel.`
+      );
+      if (!ok) return;
+
+      processandoAcao = true;
+      const btnSel = document.getElementById("btnBaixarSelecionados");
+      const btnExc = document.getElementById("btnExcluirSelecionados");
+      btnSel.disabled = true;
+      btnExc.disabled = true;
+      mostrarStatusLote(`Excluindo ${marcados.length} arquivo(s) no Drive e na planilha...`);
+
+      try {
+        const dados = await chamarApi({
+          acao: "excluir",
+          senha: senhaAtual,
+          ids: marcados.map(a => a.id),
+          nomes: marcados.map(a => a.nome)
+        });
+        if (!dados.ok) {
+          mostrarErro(dados.erro || "Falha ao excluir no servidor.");
+          return;
+        }
+
+        const removidos = new Set((dados.removidos || marcados.map(a => a.id)).map(String));
+        todosArquivos = todosArquivos.filter(a => !removidos.has(String(a.id)));
+        removidos.forEach(id => selecionadosIds.delete(id));
+
+        const termo = document.getElementById("busca").value.trim();
+        renderizarLista(filtrarArquivos(todosArquivos, termo));
+        mostrarStatusLote(
+          `Excluído(s): ${removidos.size} arquivo(s) removido(s) da lista, do Drive e da planilha.`
+        );
+      } catch (err) {
+        mostrarErro("Erro ao excluir: " + err.message);
+      } finally {
+        processandoAcao = false;
+        btnSel.disabled = false;
+        btnExc.disabled = false;
+      }
     }
 
     function escapeHtml(s) {
