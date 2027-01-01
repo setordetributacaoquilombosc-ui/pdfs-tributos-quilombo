@@ -277,7 +277,6 @@
       if (ocupandoLote) return; mostrarErro("");
       const alvo = arquivosVisiveis.filter(arq => selecionadosIds.has(String(arq.id)));
       if (!alvo.length) return mostrarErro("Marque pelo menos um PDF para excluir.");
-      if (!window.confirm(`Mover ${alvo.length} PDF(s) selecionado(s) para a lixeira do Drive e remover os registros correspondentes da aba "Respostas Web"?`)) return;
       ocupandoLote = true; atualizarContadores();
       const removidosTotal = [], falhasTotal = [];
       for (let i = 0; i < alvo.length; i += TAMANHO_LOTE_EXCLUSAO) {
