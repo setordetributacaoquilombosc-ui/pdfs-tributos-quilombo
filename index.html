@@ -99,10 +99,16 @@
 
   <script>
     const URL_API_PDF = "https://script.google.com/macros/s/AKfycby2hWFpRIonkBds4AiWjPbUj_yQhUTb4yDI5X0KEGC05XakJnpiNL6UvfX-gfE4pYBUxA/exec";
-    const TAMANHO_LOTE_EXCLUSAO = 15;
+    const TAMANHO_LOTE_EXCLUSAO = 5;
+    const INTERVALO_ENTRE_LOTES_MS = 450;
+    const MAX_TENTATIVAS_LOTE = 2;
     const ICONE_OLHO_ABERTO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>';
     const ICONE_OLHO_FECHADO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a21.77 21.77 0 0 1 5.06-5.94"></path><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>';
-    let senhaAtual = "", timerBusca = null, todosArquivos = [], arquivosVisiveis = [], selecionadosIds = new Set(), modoSelecao = false, ocupandoLote = false;
+
+    let senhaAtual = "", timerBusca = null, todosArquivos = [], arquivosVisiveis = [], selecionadosIds = new Set(), modoSelecao = false;
+    let filaExclusao = [], processandoFilaExclusao = false;
+
+    function esperar(ms) { return new Promise(r => setTimeout(r, ms)); }
 
     function alternarSenha() {
       const input = document.getElementById("senha"), btn = document.getElementById("btnOlho"), mostrar = input.type === "password";
@@ -130,7 +136,7 @@
     async function chamarApi(payload) {
       if (payload.acao === "listar") return await chamarJsonp({ acao: "listar", senha: payload.senha });
       try {
-        const res = await fetch(URL_API_PDF, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
+        const res = await fetch(URL_API_PDF, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload), keepalive: true });
         const texto = await res.text();
         return JSON.parse(texto);
       } catch (_) {
@@ -158,7 +164,7 @@
     }
 
     function sair() {
-      senhaAtual = ""; todosArquivos = []; arquivosVisiveis = []; selecionadosIds.clear();
+      senhaAtual = ""; todosArquivos = []; arquivosVisiveis = []; selecionadosIds.clear(); filaExclusao = [];
       definirModoSelecao(false); mostrarStatusLote("");
       const input = document.getElementById("senha"); input.value = ""; input.type = "password";
       document.getElementById("btnOlho").innerHTML = ICONE_OLHO_ABERTO;
@@ -208,8 +214,8 @@
       const marcadosTela = arquivosVisiveis.filter(a => selecionadosIds.has(String(a.id))).length;
       document.getElementById("contador").innerText = `${totalTela} PDF(s) encontrado(s)`;
       document.getElementById("contadorSelecao").innerText = `${marcadosTela} selecionado(s)`;
-      document.getElementById("btnBaixarSelecionados").disabled = ocupandoLote || marcadosTela === 0;
-      document.getElementById("btnExcluirSelecionados").disabled = ocupandoLote || marcadosTela === 0;
+      document.getElementById("btnBaixarSelecionados").disabled = marcadosTela === 0;
+      document.getElementById("btnExcluirSelecionados").disabled = marcadosTela === 0;
     }
 
     function definirModoSelecao(ativo) {
@@ -260,43 +266,87 @@
       catch (err) { mostrarErro("Erro ao abrir PDF: " + err.message); }
     }
 
-    async function baixarSelecionados() {
-      if (ocupandoLote) return; mostrarErro("");
+    function baixarSelecionados() {
+      mostrarErro("");
       const alvo = arquivosVisiveis.filter(arq => selecionadosIds.has(String(arq.id)));
       if (!alvo.length) return mostrarErro("Marque pelo menos um PDF para baixar.");
-      ocupandoLote = true; atualizarContadores();
-      let concluidos = 0, falhas = 0;
-      for (let i = 0; i < alvo.length; i++) {
-        const arq = alvo[i];
-        mostrarStatusLote(`Baixando selecionados: ${i + 1} de ${alvo.length} (${arq.nome})...`);
-        try { dispararDownloadBlob(await buscarPdfBlob(arq.id), arq.nome); concluidos++; } catch (_) { falhas++; }
-        if (i < alvo.length - 1) await new Promise(r => setTimeout(r, 350));
-      }
-      ocupandoLote = false; atualizarContadores();
-      mostrarStatusLote(falhas > 0 ? `Download concluído: ${concluidos} baixado(s), ${falhas} com falha.` : `Download concluído: ${concluidos} PDF(s) selecionado(s) baixado(s).`);
+      for (const arq of alvo) selecionadosIds.delete(String(arq.id));
+      atualizarContadores();
+      setTimeout(async () => {
+        for (let i = 0; i < alvo.length; i++) {
+          const arq = alvo[i];
+          try { dispararDownloadBlob(await buscarPdfBlob(arq.id), arq.nome); } catch (err) { console.error("Falha ao baixar em segundo plano:", arq.nome, err); }
+          if (i < alvo.length - 1) await esperar(350);
+        }
+      }, 0);
     }
 
-    async function excluirSelecionados() {
-      if (ocupandoLote) return; mostrarErro("");
+    async function excluirLoteComRetry(fatia, senha) {
+      let ultimoErro = null;
+      for (let tentativa = 1; tentativa <= MAX_TENTATIVAS_LOTE; tentativa++) {
+        try {
+          const res = await chamarApi({
+            acao: "excluir",
+            senha: senha,
+            ids: fatia.map(a => a.id),
+            nomes: fatia.map(a => a.nome)
+          });
+          if (res && res.ok) {
+            if (Array.isArray(res.falhas) && res.falhas.length > 0 && tentativa < MAX_TENTATIVAS_LOTE) {
+              await esperar(600 * tentativa);
+              continue;
+            }
+            return res;
+          }
+          ultimoErro = new Error((res && res.erro) || "Falha na exclusão.");
+        } catch (err) {
+          ultimoErro = err;
+        }
+        if (tentativa < MAX_TENTATIVAS_LOTE) await esperar(600 * tentativa);
+      }
+      throw ultimoErro || new Error("Falha após tentativas.");
+    }
+
+    async function processarFilaExclusao() {
+      if (processandoFilaExclusao) return;
+      processandoFilaExclusao = true;
+      let falhasAcumuladas = 0;
+
+      while (filaExclusao.length > 0) {
+        const trabalho = filaExclusao.shift();
+        for (let i = 0; i < trabalho.itens.length; i += TAMANHO_LOTE_EXCLUSAO) {
+          const fatia = trabalho.itens.slice(i, i + TAMANHO_LOTE_EXCLUSAO);
+          try {
+            const res = await excluirLoteComRetry(fatia, trabalho.senha);
+            if (Array.isArray(res.falhas)) falhasAcumuladas += res.falhas.length;
+          } catch (_) {
+            falhasAcumuladas += fatia.length;
+          }
+          if (i + TAMANHO_LOTE_EXCLUSAO < trabalho.itens.length) {
+            await esperar(INTERVALO_ENTRE_LOTES_MS);
+          }
+        }
+        if (filaExclusao.length > 0) await esperar(INTERVALO_ENTRE_LOTES_MS);
+      }
+
+      processandoFilaExclusao = false;
+      if (falhasAcumuladas > 0) {
+        mostrarErro(`Exclusão em segundo plano com falha em ${falhasAcumuladas} arquivo(s). Clique em Atualizar para conferir.`);
+      }
+    }
+
+    function excluirSelecionados() {
+      mostrarErro("");
       const alvo = arquivosVisiveis.filter(arq => selecionadosIds.has(String(arq.id)));
       if (!alvo.length) return mostrarErro("Marque pelo menos um PDF para excluir.");
-      ocupandoLote = true; atualizarContadores();
-      const removidosTotal = [], falhasTotal = [];
-      for (let i = 0; i < alvo.length; i += TAMANHO_LOTE_EXCLUSAO) {
-        const fatia = alvo.slice(i, i + TAMANHO_LOTE_EXCLUSAO);
-        mostrarStatusLote(`Excluindo ${i + 1}–${Math.min(i + fatia.length, alvo.length)} de ${alvo.length} (Drive + planilha)...`);
-        try {
-          const res = await chamarApi({ acao: "excluir", senha: senhaAtual, ids: fatia.map(a => a.id), nomes: fatia.map(a => a.nome) });
-          if (!res.ok) throw new Error(res.erro || "Falha na exclusão.");
-          if (Array.isArray(res.removidos)) removidosTotal.push(...res.removidos.map(String));
-          if (Array.isArray(res.falhas)) falhasTotal.push(...res.falhas);
-        } catch (err) { falhasTotal.push(...fatia.map(a => ({ id: a.id, nome: a.nome, motivo: err.message }))); }
-      }
-      for (const id of removidosTotal) selecionadosIds.delete(String(id));
-      await carregarLista();
-      ocupandoLote = false; atualizarContadores();
-      if (falhasTotal.length > 0) { mostrarErro(`Exclusão parcial: ${removidosTotal.length} movido(s) para a lixeira, ${falhasTotal.length} com falha.`); mostrarStatusLote(""); }
-      else mostrarStatusLote(`Exclusão concluída: ${removidosTotal.length} PDF(s) removido(s) do site, lixeira do Drive e planilha.`);
+
+      const idsAlvo = new Set(alvo.map(a => String(a.id)));
+      for (const id of idsAlvo) selecionadosIds.delete(id);
+      todosArquivos = todosArquivos.filter(a => !idsAlvo.has(String(a.id)));
+      renderizarLista(filtrarArquivos(todosArquivos, document.getElementById("busca").value.trim()));
+
+      filaExclusao.push({ senha: senhaAtual, itens: alvo });
+      setTimeout(() => processarFilaExclusao(), 0);
     }
 
     function escapeHtml(s) { return String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
