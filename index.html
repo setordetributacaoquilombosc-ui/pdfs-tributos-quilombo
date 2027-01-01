@@ -20,7 +20,7 @@
     .btn-olho svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
     .linha { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
     .linha input { width: 100%; padding: 10px 12px; border-radius: 8px; font-size: 14.5px; box-sizing: border-box; }
-    .linha-botoes { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .linha-botoes { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; align-items: center; }
     .barra-selecao { display: none; flex-direction: column; gap: 8px; margin-bottom: 10px; padding: 9px 11px; border-radius: 10px; background: rgba(12, 34, 16, 0.45); border: 1px solid rgba(255, 255, 255, 0.25); font-size: 12.5px; }
     .barra-selecao.ativa { display: flex; }
     .barra-selecao-acoes { display: flex; gap: 5px; flex-wrap: nowrap; align-items: center; width: 100%; }
@@ -74,7 +74,7 @@
 
     <div id="painel">
       <div class="linha">
-        <input type="text" id="busca" placeholder="Buscar por nome, CPF ou CNPJ..." oninput="filtrarDebounced()">
+        <input type="text" id="busca" placeholder="Buscar por nome, razão social, CPF ou CNPJ..." oninput="filtrarDebounced()">
         <div class="linha-botoes">
           <button type="button" onclick="carregarLista()">Atualizar</button>
           <button type="button" class="btn-sec" id="btnSelecionar" onclick="alternarModoSelecao()">Selecionar arquivos</button>
