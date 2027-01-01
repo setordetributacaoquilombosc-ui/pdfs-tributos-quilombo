@@ -1,713 +1,543 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <link rel="icon" href="data:,">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Declarações de Dados Cadastrais Preenchidas - Setor de Tributos - Quilombo - SC</title>
   <style>
-    html {
-      margin: 0;
-      background-color: #dce6dc;
+    :root {
+      --bg-overlay: rgba(12, 28, 17, 0.72);
+      --card-bg: rgba(20, 46, 28, 0.88);
+      --card-border: rgba(167, 243, 208, 0.22);
+      --item-bg: rgba(15, 38, 22, 0.9);
+      --text: #f3faf5;
+      --muted: #cde2d3;
+      --green: #1f7a3e;
+      --green-hover: #27944c;
+      --red: #b92b27;
+      --red-hover: #d13530;
+      --danger-banner: #9e1f1b;
+      --info-banner: #1f6f39;
     }
+
+    * { box-sizing: border-box; }
+
     body {
-      font-family: 'Segoe UI', Arial, sans-serif;
-      background-color: transparent;
       margin: 0;
-      padding: 25px 15px;
-      color: #fff;
-      position: relative;
-      min-height: 100dvh;
-      box-sizing: border-box;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background:
+        linear-gradient(var(--bg-overlay), var(--bg-overlay)),
+        url("https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1600&q=60") center / cover fixed no-repeat;
+      display: flex;
+      justify-content: center;
+      padding: 28px 14px 48px;
     }
-    #bg-layer {
-      position: fixed;
-      inset: 0;
+
+    .container {
       width: 100%;
-      height: 100dvh;
-      background: linear-gradient(180deg, #e7efe7 0%, #c8dac8 100%);
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
+      max-width: 780px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 24px 20px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(8px);
     }
-    #bg-layer img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center center;
-      display: block;
-    }
-    #caixaPrincipal,
-    #caixaPrincipal.logado {
-      position: relative;
-      z-index: 2;
-      max-width: 580px !important;
-      width: 100% !important;
-      margin: 0 auto !important;
-      background: rgba(12, 34, 16, 0.36) !important;
-      backdrop-filter: blur(6px) !important;
-      -webkit-backdrop-filter: blur(6px) !important;
-      padding: 22px 20px !important;
-      border-radius: 16px !important;
-      box-shadow: 0 12px 36px rgba(0,0,0,0.32) !important;
-      border: 1px solid rgba(255,255,255,0.35) !important;
-      border-top: 6px solid rgba(46, 125, 50, 0.9) !important;
-      color: #ffffff !important;
-      box-sizing: border-box;
-    }
-    #caixaPrincipal h2 {
-      color: #ffffff !important;
-      text-shadow: 0 2px 8px rgba(0,0,0,0.85) !important;
-      text-align: center;
-      margin: 0 0 8px;
-      font-size: 20px;
-      line-height: 1.3;
-      font-weight: 800;
-    }
-    p.sub {
-      text-align: center;
-      color: rgba(255,255,255,0.96);
-      text-shadow: 0 1px 6px rgba(0,0,0,0.85);
-      font-weight: 500;
-      font-size: 13.5px;
-      line-height: 1.45;
+
+    h1 {
       margin: 0 0 18px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid rgba(255,255,255,0.28);
+      text-align: center;
+      font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+      line-height: 1.3;
     }
-    .linha-login {
-      display: flex;
-      gap: 8px;
-      justify-content: center;
-      align-items: center;
-      flex-wrap: wrap;
-      margin-bottom: 8px;
-    }
-    .campo-senha {
-      position: relative;
-      display: flex;
-      align-items: center;
-      width: 240px;
-      max-width: 100%;
-    }
-    .campo-senha input {
-      width: 100%;
-      padding: 10px 42px 10px 12px;
-      border-radius: 8px;
-      font-size: 14.5px;
-      box-sizing: border-box;
-    }
-    .btn-olho {
-      position: absolute;
-      right: 6px;
-      z-index: 3;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: transparent !important;
-      border: none !important;
-      padding: 5px;
-      line-height: 1;
-      cursor: pointer;
-      color: rgba(255, 255, 255, 0.92);
-      box-shadow: none;
-    }
-    .btn-olho:hover {
-      background: rgba(255, 255, 255, 0.14) !important;
-      border-radius: 6px;
-    }
-    .btn-olho svg {
-      width: 18px;
-      height: 18px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      pointer-events: none;
-    }
-    .linha {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-      align-items: center;
-    }
-    .linha input {
-      flex: 1;
-      min-width: 180px;
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 14.5px;
-      box-sizing: border-box;
-    }
-    .barra-selecao {
+
+    .banner {
       display: none;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-      padding: 8px 10px;
+      padding: 12px 16px;
       border-radius: 10px;
-      background: rgba(12, 34, 16, 0.42);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      font-size: 12.5px;
+      margin-bottom: 12px;
+      font-weight: 600;
+      text-align: center;
     }
-    .barra-selecao.ativa {
+    .banner.erro { display: block; background: var(--danger-banner); color: #fff; }
+    .banner.info { display: block; background: var(--info-banner); color: #fff; }
+
+    .login-box, .toolbar, .batch-bar, .list {
       display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
-    .barra-selecao-acoes {
-      display: flex;
-      gap: 6px;
+
+    .toolbar {
+      flex-direction: row;
       flex-wrap: wrap;
       align-items: center;
+      margin-bottom: 12px;
     }
-    .btn-mini {
-      padding: 6px 10px;
-      font-size: 12px;
-      border-radius: 6px;
-      background-color: rgba(46, 125, 50, 0.85);
-    }
-    .btn-baixar-sel {
-      padding: 6px 12px;
-      font-size: 12.5px;
-      border-radius: 6px;
-      background-color: rgba(18, 102, 54, 0.96);
-      border-color: rgba(255, 255, 255, 0.45);
-    }
-    .btn-excluir-sel {
-      padding: 6px 12px;
-      font-size: 12.5px;
-      border-radius: 6px;
-      background-color: rgba(158, 27, 27, 0.94);
-      border-color: rgba(255, 255, 255, 0.45);
-    }
-    .btn-excluir-sel:hover {
-      background-color: #7f1212;
-    }
-    #loginBox input[type="password"],
-    #loginBox input[type="text"],
-    #painel input[type="text"] {
-      -webkit-appearance: none;
-      appearance: none;
-      background: rgba(12, 34, 16, 0.35) !important;
-      background-color: rgba(12, 34, 16, 0.35) !important;
-      border: 1.5px solid rgba(255, 255, 255, 0.72) !important;
-      color: #ffffff !important;
-      font-weight: 700;
+
+    .toolbar input[type="search"],
+    .login-box input[type="password"] {
+      flex: 1 1 210px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--card-border);
+      background: rgba(9, 24, 14, 0.85);
+      color: var(--text);
+      font-size: 0.95rem;
       outline: none;
     }
-    #loginBox input::-ms-reveal,
-    #loginBox input::-ms-clear {
-      display: none;
-    }
-    #loginBox input::placeholder,
-    #painel input::placeholder {
-      color: rgba(255, 255, 255, 0.85);
-      font-weight: 600;
-    }
-    #loginBox input:focus,
-    #painel input:focus {
-      background: rgba(255, 255, 255, 0.18) !important;
-      border-color: #ffffff !important;
-      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.22);
-    }
-    input:-webkit-autofill,
-    input:-webkit-autofill:focus {
-      -webkit-box-shadow: 0 0 0 1000px rgba(12, 34, 16, 0.65) inset !important;
-      -webkit-text-fill-color: #ffffff !important;
-      transition: background-color 9999s ease-in-out 0s;
-    }
+
     button {
-      position: relative;
-      z-index: 2;
-      background-color: rgba(27, 94, 32, 0.88);
-      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
       padding: 10px 14px;
-      border: 1px solid rgba(255,255,255,0.28);
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 700;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #fff;
+      background: var(--green);
       cursor: pointer;
-      touch-action: manipulation;
-      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, opacity 0.15s ease;
     }
-    button:hover { background-color: #144718; }
-    button:disabled { background-color: #9e9e9e; cursor: not-allowed; }
-    .btn-sec { background-color: rgba(46, 125, 50, 0.85); padding: 8px 12px; font-size: 13px; }
-    .btn-selecionar { background-color: rgba(38, 108, 66, 0.9); padding: 10px 13px; font-size: 13.5px; }
-    .btn-selecionar.ativo { background-color: rgba(13, 71, 38, 0.98); border-color: #ffffff; }
-    .erro {
-      color: #ffebee;
-      background: rgba(183, 28, 28, 0.85);
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-weight: 700;
+
+    button:hover:not(:disabled) { background: var(--green-hover); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    button.danger { background: var(--red); }
+    button.danger:hover:not(:disabled) { background: var(--red-hover); }
+    button.secondary { background: rgba(255, 255, 255, 0.14); }
+    button.secondary:hover:not(:disabled) { background: rgba(255, 255, 255, 0.24); }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+
+    .batch-bar {
       display: none;
-      margin-bottom: 14px;
-      font-size: 13.5px;
-      text-align: center;
+      background: rgba(10, 27, 15, 0.72);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
     }
-    .status-lote {
-      color: #e8f5e9;
-      background: rgba(27, 94, 32, 0.72);
-      border: 1px solid rgba(255,255,255,0.28);
-      padding: 8px 12px;
-      border-radius: 8px;
-      font-weight: 700;
-      display: none;
-      margin-bottom: 10px;
-      font-size: 13px;
-      text-align: center;
+    .batch-bar.ativo { display: flex; }
+
+    .batch-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
     }
-    #painel { display: none; }
-    .lista { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+
+    .list { margin-top: 6px; }
+
     .item {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      background: rgba(12, 34, 16, 0.45) !important;
-      backdrop-filter: blur(4px);
-      border: 1px solid rgba(255, 255, 255, 0.25) !important;
-      border-radius: 10px;
-      padding: 10px 12px;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--item-bg);
+      border: 1px solid var(--card-border);
     }
-    .item-esq {
+
+    .item-left {
       display: flex;
-      align-items: flex-start;
-      gap: 10px;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
       flex: 1;
-      min-width: 200px;
     }
-    .chk-pdf {
+
+    .chk {
       display: none;
-      width: 18px;
-      height: 18px;
-      margin-top: 2px;
-      accent-color: #2e7d32;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 2px solid #9ad6ae;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
       cursor: pointer;
+      background: transparent;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    body.modo-selecao .chk { display: inline-flex; }
+    .item.selecionado .chk {
+      background: var(--green);
+      border-color: #6ee7b7;
+    }
+
+    .item-info { min-width: 0; }
+    .item-nome {
+      font-weight: 700;
+      font-size: 1rem;
+      word-break: break-word;
+    }
+    .item-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .item-actions {
+      display: flex;
+      gap: 8px;
       flex-shrink: 0;
     }
-    #lista.modo-selecao .chk-pdf {
-      display: inline-block;
-    }
-    .nome { font-weight: 800; color: #ffffff !important; word-break: break-word; font-size: 14px; }
-    .meta { font-size: 12px; color: rgba(255, 255, 255, 0.90) !important; margin-top: 3px; }
-    .acoes { display: flex; gap: 6px; }
-    .vazio { text-align: center; color: rgba(255, 255, 255, 0.92); padding: 16px; font-weight: 600; font-size: 13.5px; }
+
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <div id="bg-layer" aria-hidden="true">
-    <img src="SALTO.jpg" alt="" fetchpriority="high" decoding="async">
-  </div>
-  <div id="caixaPrincipal">
-    <h2>Declarações de Dados Cadastrais Preenchidas - Setor de Tributos - Quilombo - SC</h2>
-    <p class="sub" id="subLogin">Para acessar as declarações de dados cadastrais dos contribuintes, favor informar a senha de acesso no campo abaixo:</p>
+  <div class="container">
+    <h1>Declarações de Dados Cadastrais Preenchidas - Setor de Tributos - Quilombo - SC</h1>
 
-    <div id="erro" class="erro"></div>
-    <div id="statusLote" class="status-lote"></div>
+    <div id="bannerErro" class="banner erro"></div>
+    <div id="bannerInfo" class="banner info"></div>
 
-    <div id="loginBox">
-      <div class="linha-login">
-        <div class="campo-senha">
-          <input type="password" id="senha" placeholder="Senha de acesso" autocomplete="current-password" onkeydown="if(event.key==='Enter') entrar()">
-          <button type="button" class="btn-olho" id="btnOlho" aria-label="Mostrar ou ocultar senha" onclick="alternarSenha()">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-              <circle cx="12" cy="12" r="3"></circle>
-            </svg>
-          </button>
-        </div>
-        <button type="button" id="btnEntrar" onclick="entrar()">Acessar</button>
-      </div>
+    <div id="telaLogin" class="login-box">
+      <input id="inputSenha" type="password" placeholder="Digite a senha do painel" autocomplete="current-password" />
+      <button id="btnEntrar" type="button">Entrar</button>
     </div>
 
-    <div id="painel">
-      <div class="linha">
-        <input type="text" id="busca" placeholder="Buscar por nome, CPF ou CNPJ..." oninput="filtrarDebounced()">
-        <button type="button" onclick="carregarLista()">Atualizar</button>
-        <button type="button" class="btn-selecionar" id="btnSelecionar" onclick="alternarModoSelecao()">☑️ Selecionar arquivos</button>
-        <button type="button" class="btn-sec" onclick="sair()">Sair</button>
+    <div id="telaPainel" class="hidden">
+      <div class="toolbar">
+        <input id="inputBusca" type="search" placeholder="Buscar por nome, CPF ou CNPJ" />
+        <button id="btnAtualizar" type="button">Atualizar</button>
+        <button id="btnToggleSelecao" type="button" class="secondary">Selecionar arquivos</button>
+        <button id="btnSair" type="button" class="secondary">Sair</button>
       </div>
-      <div id="contador" class="meta"></div>
-      <div id="barraSelecao" class="barra-selecao">
-        <span id="infoSelecao" class="meta" style="margin:0;">0 selecionado(s)</span>
-        <div class="barra-selecao-acoes">
-          <button type="button" class="btn-mini" onclick="selecionarTodosVisiveis(true)">Marcar todos</button>
-          <button type="button" class="btn-mini" onclick="selecionarTodosVisiveis(false)">Limpar</button>
-          <button type="button" class="btn-baixar-sel" id="btnBaixarSelecionados" onclick="baixarSelecionados()">⬇️ Baixar arquivos</button>
-          <button type="button" class="btn-excluir-sel" id="btnExcluirSelecionados" onclick="excluirSelecionados()">🗑️ Excluir selecionados</button>
+
+      <div class="meta-row">
+        <span id="contadorArquivos">0 PDF(s) encontrado(s)</span>
+      </div>
+
+      <div id="barraLote" class="batch-bar">
+        <div id="contadorSelecionados">0 arquivo(s) selecionado(s)</div>
+        <div class="batch-actions">
+          <button id="btnMarcarTodos" type="button">Marcar todos</button>
+          <button id="btnLimpar" type="button" class="secondary">Limpar</button>
+          <button id="btnBaixarSelecionados" type="button">⬇ Baixar arquivos</button>
+          <button id="btnExcluirSelecionados" type="button" class="danger">🗑 Excluir selecionados</button>
         </div>
       </div>
-      <div id="lista" class="lista"></div>
+
+      <div id="listaArquivos" class="list"></div>
     </div>
   </div>
 
   <script>
-    const URL_API_PDF = "https://script.google.com/macros/s/AKfycbwpN7GHcODkFITJmrLmNE2N2OEr8wwesAMHA8qCH0NHBuu3ghA50swqM-N_CpNgeWWo/exec";
-    const ICONE_OLHO_ABERTO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>';
-    const ICONE_OLHO_FECHADO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a21.77 21.77 0 0 1 5.06-5.94"></path><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>';
-    let senhaAtual = "";
-    let timerBusca = null;
-    let todosArquivos = [];
-    let arquivosVisiveis = [];
-    let selecionadosIds = new Set();
-    let modoSelecao = false;
-    let processandoAcao = false;
+    const URL_API_PDF = "https://script.google.com/macros/s/AKfycby6dPL7FFurBefwKi8TDQgWYYp10efFgHEG1PR3heTemf2HbSrRM8WjAmY9vk9q6XAh/exec";
+    const TAMANHO_LOTE_EXCLUSAO = 15;
 
-    function alternarSenha() {
-      const input = document.getElementById("senha");
-      const btn = document.getElementById("btnOlho");
-      const mostrar = input.type === "password";
-      input.type = mostrar ? "text" : "password";
-      btn.innerHTML = mostrar ? ICONE_OLHO_FECHADO : ICONE_OLHO_ABERTO;
-      input.focus();
-    }
+    let senhaAtual = "";
+    let arquivosCache = [];
+    let selecionados = new Set();
+    let modoSelecao = false;
+
+    const el = {
+      bannerErro: document.getElementById("bannerErro"),
+      bannerInfo: document.getElementById("bannerInfo"),
+      telaLogin: document.getElementById("telaLogin"),
+      telaPainel: document.getElementById("telaPainel"),
+      inputSenha: document.getElementById("inputSenha"),
+      btnEntrar: document.getElementById("btnEntrar"),
+      inputBusca: document.getElementById("inputBusca"),
+      btnAtualizar: document.getElementById("btnAtualizar"),
+      btnToggleSelecao: document.getElementById("btnToggleSelecao"),
+      btnSair: document.getElementById("btnSair"),
+      contadorArquivos: document.getElementById("contadorArquivos"),
+      barraLote: document.getElementById("barraLote"),
+      contadorSelecionados: document.getElementById("contadorSelecionados"),
+      btnMarcarTodos: document.getElementById("btnMarcarTodos"),
+      btnLimpar: document.getElementById("btnLimpar"),
+      btnBaixarSelecionados: document.getElementById("btnBaixarSelecionados"),
+      btnExcluirSelecionados: document.getElementById("btnExcluirSelecionados"),
+      listaArquivos: document.getElementById("listaArquivos")
+    };
 
     function mostrarErro(msg) {
-      const el = document.getElementById("erro");
-      el.innerText = msg;
-      el.style.display = msg ? "block" : "none";
+      el.bannerErro.textContent = msg;
+      el.bannerErro.classList.add("erro");
+      el.bannerErro.style.display = "block";
     }
 
-    function mostrarStatusLote(msg) {
-      const el = document.getElementById("statusLote");
-      el.innerText = msg;
-      el.style.display = msg ? "block" : "none";
+    function limparErro() {
+      el.bannerErro.textContent = "";
+      el.bannerErro.style.display = "none";
+    }
+
+    function mostrarInfo(msg) {
+      el.bannerInfo.textContent = msg;
+      el.bannerInfo.classList.add("info");
+      el.bannerInfo.style.display = "block";
+    }
+
+    function limparInfo() {
+      el.bannerInfo.textContent = "";
+      el.bannerInfo.style.display = "none";
     }
 
     async function chamarApi(payload) {
-      const res = await fetch(URL_API_PDF, {
+      const resp = await fetch(URL_API_PDF, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(payload)
       });
-      const texto = await res.text();
+      const texto = await resp.text();
       try {
         return JSON.parse(texto);
       } catch (_) {
-        return { ok: false, erro: "Resposta inválida do servidor (HTTP " + res.status + ")." };
+        throw new Error("Resposta inválida do servidor.");
       }
     }
 
-    async function entrar() {
-      const senha = document.getElementById("senha").value.trim();
-      if (!senha) return mostrarErro("Informe a senha.");
-      mostrarErro("");
-      mostrarStatusLote("");
-      const btn = document.getElementById("btnEntrar");
-      btn.disabled = true;
-      btn.innerText = "Entrando...";
-      senhaAtual = senha;
-      const ok = await carregarLista();
-      btn.disabled = false;
-      btn.innerText = "Acessar";
-      if (ok) {
-        document.getElementById("loginBox").style.display = "none";
-        document.getElementById("subLogin").style.display = "none";
-        document.getElementById("painel").style.display = "block";
-        document.getElementById("caixaPrincipal").classList.add("logado");
-      }
+    function arquivosFiltrados() {
+      const termo = el.inputBusca.value.trim().toLowerCase();
+      if (!termo) return arquivosCache;
+      const digitos = termo.replace(/\D/g, "");
+      return arquivosCache.filter(arq => {
+        const nomeLower = String(arq.nome || "").toLowerCase();
+        const nomeDigitos = nomeLower.replace(/\D/g, "");
+        return nomeLower.includes(termo) || (digitos && nomeDigitos.includes(digitos));
+      });
     }
 
-    function sair() {
-      senhaAtual = "";
-      todosArquivos = [];
-      arquivosVisiveis = [];
-      selecionadosIds.clear();
-      definirModoSelecao(false);
-      mostrarStatusLote("");
-      const input = document.getElementById("senha");
-      input.value = "";
-      input.type = "password";
-      document.getElementById("btnOlho").innerHTML = ICONE_OLHO_ABERTO;
-      document.getElementById("painel").style.display = "none";
-      document.getElementById("subLogin").style.display = "block";
-      document.getElementById("loginBox").style.display = "block";
-      document.getElementById("caixaPrincipal").classList.remove("logado");
-      document.getElementById("lista").innerHTML = "";
+    function atualizarContadorSelecao() {
+      el.contadorSelecionados.textContent = `${selecionados.size} arquivo(s) selecionado(s)`;
+      el.btnBaixarSelecionados.disabled = selecionados.size === 0;
+      el.btnExcluirSelecionados.disabled = selecionados.size === 0;
+    }
+
+    function renderizarLista() {
+      const lista = arquivosFiltrados();
+      el.contadorArquivos.textContent = `${lista.length} PDF(s) encontrado(s)`;
+      el.listaArquivos.innerHTML = "";
+
+      for (const arq of lista) {
+        const marcado = selecionados.has(arq.id);
+        const card = document.createElement("div");
+        card.className = "item" + (marcado ? " selecionado" : "");
+
+        const left = document.createElement("div");
+        left.className = "item-left";
+
+        const chk = document.createElement("span");
+        chk.className = "chk";
+        chk.textContent = marcado ? "✓" : "";
+        chk.addEventListener("click", () => alternarSelecao(arq.id));
+
+        const info = document.createElement("div");
+        info.className = "item-info";
+
+        const nome = document.createElement("div");
+        nome.className = "item-nome";
+        nome.textContent = arq.nome;
+
+        const meta = document.createElement("div");
+        meta.className = "item-meta";
+        meta.textContent = `Atualizado: ${arq.atualizadoEm || "-"} • ${arq.tamanhoKb || 0} KB`;
+
+        info.append(nome, meta);
+        left.append(chk, info);
+
+        const actions = document.createElement("div");
+        actions.className = "item-actions";
+
+        const btnAbrir = document.createElement("button");
+        btnAbrir.type = "button";
+        btnAbrir.textContent = "◉ Abrir";
+        btnAbrir.addEventListener("click", () => baixarArquivo(arq, true));
+
+        const btnBaixar = document.createElement("button");
+        btnBaixar.type = "button";
+        btnBaixar.textContent = "⬇ Baixar";
+        btnBaixar.addEventListener("click", () => baixarArquivo(arq, false));
+
+        actions.append(btnAbrir, btnBaixar);
+        card.append(left, actions);
+        el.listaArquivos.appendChild(card);
+      }
+
+      atualizarContadorSelecao();
+    }
+
+    function alternarSelecao(id) {
+      if (selecionados.has(id)) selecionados.delete(id);
+      else selecionados.add(id);
+      renderizarLista();
     }
 
     function definirModoSelecao(ativo) {
       modoSelecao = ativo;
-      const barra = document.getElementById("barraSelecao");
-      const lista = document.getElementById("lista");
-      const btn = document.getElementById("btnSelecionar");
-      barra.classList.toggle("ativa", ativo);
-      lista.classList.toggle("modo-selecao", ativo);
-      btn.classList.toggle("ativo", ativo);
-      btn.innerText = ativo ? "✖️ Cancelar seleção" : "☑️ Selecionar arquivos";
-      atualizarInfoSelecao();
-    }
-
-    function alternarModoSelecao() {
-      const proximo = !modoSelecao;
-      if (!proximo) selecionadosIds.clear();
-      definirModoSelecao(proximo);
-      renderizarLista(arquivosVisiveis);
-    }
-
-    function normalizarTexto(s) {
-      return String(s || "")
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .toLowerCase()
-        .trim();
-    }
-
-    function apenasDigitos(s) {
-      return String(s || "").replace(/\D/g, "");
-    }
-
-    function filtrarArquivos(arquivos, termo) {
-      const limpo = normalizarTexto(termo);
-      if (!limpo) return arquivos;
-      const digitosBusca = apenasDigitos(termo);
-
-      return arquivos.filter(arq => {
-        const camposTexto = [
-          arq.nome,
-          arq.contribuinte,
-          arq.razaoSocial,
-          arq.cpf,
-          arq.cnpj,
-          arq.documento
-        ].map(normalizarTexto).join(" ");
-
-        const bateTexto = camposTexto.includes(limpo);
-        const digitosItem = [
-          arq.nome,
-          arq.cpf,
-          arq.cnpj,
-          arq.documento
-        ].map(apenasDigitos).join(" ");
-
-        const bateDocumento = digitosBusca.length > 0 && digitosItem.includes(digitosBusca);
-        return bateTexto || bateDocumento;
-      });
-    }
-
-    function filtrarDebounced() {
-      clearTimeout(timerBusca);
-      timerBusca = setTimeout(() => {
-        const termo = document.getElementById("busca").value.trim();
-        renderizarLista(filtrarArquivos(todosArquivos, termo));
-      }, 150);
-    }
-
-    async function carregarLista() {
-      const termo = document.getElementById("busca").value.trim();
-      const listaEl = document.getElementById("lista");
-      listaEl.innerHTML = '<div class="vazio">Carregando PDFs...</div>';
-      try {
-        const dados = await chamarApi({ acao: "listar", senha: senhaAtual, busca: "" });
-        if (!dados.ok) {
-          mostrarErro(dados.erro || "Falha ao carregar.");
-          listaEl.innerHTML = "";
-          return false;
-        }
-        todosArquivos = dados.arquivos || [];
-        renderizarLista(filtrarArquivos(todosArquivos, termo));
-        return true;
-      } catch (err) {
-        mostrarErro("Erro de conexão: " + err.message);
-        listaEl.innerHTML = "";
-        return false;
+      document.body.classList.toggle("modo-selecao", ativo);
+      el.barraLote.classList.toggle("ativo", ativo);
+      el.btnToggleSelecao.textContent = ativo ? "✕ Cancelar seleção" : "Selecionar arquivos";
+      if (!ativo) {
+        selecionados.clear();
+        renderizarLista();
       }
     }
 
-    function atualizarInfoSelecao() {
-      const marcadosTela = arquivosVisiveis.filter(a => selecionadosIds.has(String(a.id))).length;
-      document.getElementById("infoSelecao").innerText = `${marcadosTela} arquivo(s) selecionado(s)`;
-    }
-
-    function alternarSelecao(id, checked) {
-      const chave = String(id);
-      if (checked) selecionadosIds.add(chave);
-      else selecionadosIds.delete(chave);
-      atualizarInfoSelecao();
-    }
-
-    function selecionarTodosVisiveis(marcar) {
-      arquivosVisiveis.forEach(arq => {
-        const chave = String(arq.id);
-        if (marcar) selecionadosIds.add(chave);
-        else selecionadosIds.delete(chave);
-      });
-      renderizarLista(arquivosVisiveis);
-    }
-
-    function renderizarLista(arquivos) {
-      arquivosVisiveis = arquivos || [];
-      const listaEl = document.getElementById("lista");
-      listaEl.classList.toggle("modo-selecao", modoSelecao);
-      document.getElementById("contador").innerText = `${arquivosVisiveis.length} PDF(s) encontrado(s)`;
-      atualizarInfoSelecao();
-      if (!arquivosVisiveis.length) {
-        listaEl.innerHTML = '<div class="vazio">Nenhum PDF encontrado para esse filtro.</div>';
-        return;
-      }
-      listaEl.innerHTML = arquivosVisiveis.map(arq => {
-        const docExtra = [arq.cpf, arq.cnpj, arq.documento].filter(Boolean).join(" • ");
-        const checked = selecionadosIds.has(String(arq.id)) ? "checked" : "";
-        return `
-          <div class="item">
-            <div class="item-esq">
-              <input type="checkbox" class="chk-pdf" ${checked} aria-label="Selecionar ${escapeHtml(arq.nome)}" onchange="alternarSelecao('${escapeJs(arq.id)}', this.checked)">
-              <div>
-                <div class="nome">${escapeHtml(arq.nome)}</div>
-                <div class="meta">Atualizado: ${escapeHtml(arq.atualizadoEm)} • ${arq.tamanhoKb} KB${docExtra ? ` • ${escapeHtml(docExtra)}` : ""}</div>
-              </div>
-            </div>
-            <div class="acoes">
-              <button type="button" class="btn-sec" onclick="abrirOuBaixar('${escapeJs(arq.id)}', '${escapeJs(arq.nome)}', true)">👁️ Abrir</button>
-              <button type="button" class="btn-sec" onclick="abrirOuBaixar('${escapeJs(arq.id)}', '${escapeJs(arq.nome)}', false)">⬇️ Baixar</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function dispararDownloadBlob(blob, nome) {
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = nome.toLowerCase().endsWith(".pdf") ? nome : nome + ".pdf";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 60000);
-    }
-
-    async function buscarPdfBlob(id) {
-      const dados = await chamarApi({ acao: "baixar", senha: senhaAtual, id });
-      if (!dados.ok || !dados.base64) {
-        throw new Error(dados.erro || "Não foi possível obter o PDF.");
-      }
-      const bin = atob(dados.base64);
+    function base64ParaBlob(base64, mime = "application/pdf") {
+      const bin = atob(base64);
       const bytes = new Uint8Array(bin.length);
       for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      return new Blob([bytes], { type: "application/pdf" });
+      return new Blob([bytes], { type: mime });
     }
 
-    async function abrirOuBaixar(id, nome, abrirEmAba) {
-      mostrarErro("");
+    async function baixarArquivo(arq, abrirEmNovaAba = false) {
+      limparErro();
+      mostrarInfo(`Preparando ${arq.nome}...`);
       try {
-        const blob = await buscarPdfBlob(id);
-        if (abrirEmAba) {
-          const url = URL.createObjectURL(blob);
-          window.open(url, "_blank");
-          setTimeout(() => URL.revokeObjectURL(url), 60000);
+        const res = await chamarApi({ acao: "baixar", senha: senhaAtual, id: arq.id });
+        if (!res.ok || !res.base64) throw new Error(res.erro || "Falha ao baixar PDF.");
+
+        const blob = base64ParaBlob(res.base64, "application/pdf");
+        const url = URL.createObjectURL(blob);
+
+        if (abrirEmNovaAba) {
+          window.open(url, "_blank", "noopener");
         } else {
-          dispararDownloadBlob(blob, nome);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = res.nome || arq.nome;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
         }
+        setTimeout(() => URL.revokeObjectURL(url), 15000);
+        limparInfo();
       } catch (err) {
-        mostrarErro("Erro ao baixar PDF: " + err.message);
+        limparInfo();
+        mostrarErro(err.message || "Erro ao baixar arquivo.");
       }
     }
 
-    function obterSelecionados() {
-      return todosArquivos.filter(arq => selecionadosIds.has(String(arq.id)));
-    }
-
-    async function baixarSelecionados() {
-      if (processandoAcao) return;
-      mostrarErro("");
-      const marcados = obterSelecionados();
-      if (!marcados.length) {
-        return mostrarErro("Marque pelo menos um PDF para baixar.");
-      }
-
-      processandoAcao = true;
-      const btnSel = document.getElementById("btnBaixarSelecionados");
-      const btnExc = document.getElementById("btnExcluirSelecionados");
-      btnSel.disabled = true;
-      btnExc.disabled = true;
-
-      let concluidos = 0;
-      let falhas = 0;
-
-      for (let i = 0; i < marcados.length; i++) {
-        const arq = marcados[i];
-        mostrarStatusLote(`Baixando selecionados: ${i + 1} de ${marcados.length} (${arq.nome})...`);
-        try {
-          const blob = await buscarPdfBlob(arq.id);
-          dispararDownloadBlob(blob, arq.nome);
-          concluidos++;
-        } catch (_) {
-          falhas++;
+    async function carregarArquivos() {
+      limparErro();
+      mostrarInfo("Carregando PDFs...");
+      try {
+        const res = await chamarApi({ acao: "listar", senha: senhaAtual });
+        if (!res.ok) throw new Error(res.erro || "Falha ao listar arquivos.");
+        arquivosCache = Array.isArray(res.arquivos) ? res.arquivos : [];
+        const idsValidos = new Set(arquivosCache.map(a => a.id));
+        for (const id of Array.from(selecionados)) {
+          if (!idsValidos.has(id)) selecionados.delete(id);
         }
-        if (i < marcados.length - 1) {
-          await new Promise(r => setTimeout(r, 350));
-        }
+        limparInfo();
+        renderizarLista();
+      } catch (err) {
+        limparInfo();
+        mostrarErro(err.message || "Erro ao carregar arquivos.");
       }
-
-      processandoAcao = false;
-      btnSel.disabled = false;
-      btnExc.disabled = false;
-      mostrarStatusLote(`Download concluído: ${concluidos} enviado(s)${falhas ? `, ${falhas} com falha` : ""}.`);
     }
 
     async function excluirSelecionados() {
-      if (processandoAcao) return;
-      mostrarErro("");
-      const marcados = obterSelecionados();
-      if (!marcados.length) {
-        return mostrarErro("Marque pelo menos um PDF para excluir.");
-      }
+      const marcados = arquivosCache.filter(a => selecionados.has(a.id));
+      if (!marcados.length) return;
 
-      const ok = confirm(
-        `Excluir ${marcados.length} PDF(s) selecionado(s) da lista, da pasta no Google Drive e da planilha?\nEssa ação não pode ser desfeita pelo painel.`
+      const confirmou = window.confirm(
+        `Mover ${marcados.length} arquivo(s) selecionado(s) para a lixeira do Drive e remover os registros correspondentes da planilha "Respostas Web"?`
       );
-      if (!ok) return;
+      if (!confirmou) return;
 
-      processandoAcao = true;
-      const btnSel = document.getElementById("btnBaixarSelecionados");
-      const btnExc = document.getElementById("btnExcluirSelecionados");
-      btnSel.disabled = true;
-      btnExc.disabled = true;
-      mostrarStatusLote(`Excluindo ${marcados.length} arquivo(s) no Drive e na planilha...`);
+      limparErro();
+      const removidosTotal = [];
+      const falhasTotal = [];
 
-      try {
-        const dados = await chamarApi({
-          acao: "excluir",
-          senha: senhaAtual,
-          ids: marcados.map(a => a.id),
-          nomes: marcados.map(a => a.nome)
-        });
-        if (!dados.ok) {
-          mostrarErro(dados.erro || "Falha ao excluir no servidor.");
-          return;
+      for (let i = 0; i < marcados.length; i += TAMANHO_LOTE_EXCLUSAO) {
+        const fatia = marcados.slice(i, i + TAMANHO_LOTE_EXCLUSAO);
+        mostrarInfo(`Excluindo ${fatia.length} de ${marcados.length} arquivo(s) no Drive e na planilha...`);
+
+        try {
+          const res = await chamarApi({
+            acao: "excluir",
+            senha: senhaAtual,
+            ids: fatia.map(a => a.id),
+            nomes: fatia.map(a => a.nome)
+          });
+          if (!res.ok) throw new Error(res.erro || "Falha na exclusão.");
+          if (Array.isArray(res.removidos)) removidosTotal.push(...res.removidos);
+          if (Array.isArray(res.falhas)) falhasTotal.push(...res.falhas);
+        } catch (err) {
+          falhasTotal.push(...fatia.map(a => ({ id: a.id, nome: a.nome, motivo: err.message })));
         }
+      }
 
-        const removidos = new Set((dados.removidos || marcados.map(a => a.id)).map(String));
-        todosArquivos = todosArquivos.filter(a => !removidos.has(String(a.id)));
-        removidos.forEach(id => selecionadosIds.delete(id));
+      for (const id of removidosTotal) selecionados.delete(id);
+      await carregarArquivos();
 
-        const termo = document.getElementById("busca").value.trim();
-        renderizarLista(filtrarArquivos(todosArquivos, termo));
-        mostrarStatusLote(
-          `Excluído(s): ${removidos.size} arquivo(s) removido(s) da lista, do Drive e da planilha.`
-        );
-      } catch (err) {
-        mostrarErro("Erro ao excluir: " + err.message);
-      } finally {
-        processandoAcao = false;
-        btnSel.disabled = false;
-        btnExc.disabled = false;
+      if (falhasTotal.length) {
+        mostrarErro(`${removidosTotal.length} excluído(s), mas ${falhasTotal.length} falharam.`);
+      } else {
+        mostrarInfo(`${removidosTotal.length} arquivo(s) excluído(s) do Drive e da planilha.`);
       }
     }
 
-    function escapeHtml(s) {
-      return String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
-    }
-    function escapeJs(s) {
-      return String(s).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
-    }
+    el.btnEntrar.addEventListener("click", async () => {
+      const senha = el.inputSenha.value.trim();
+      if (!senha) return mostrarErro("Informe a senha do painel.");
+      senhaAtual = senha;
+      el.btnEntrar.disabled = true;
+      await carregarArquivos();
+      el.btnEntrar.disabled = false;
+      if (!el.bannerErro.textContent) {
+        el.telaLogin.classList.add("hidden");
+        el.telaPainel.classList.remove("hidden");
+      }
+    });
+
+    el.inputSenha.addEventListener("keydown", e => {
+      if (e.key === "Enter") el.btnEntrar.click();
+    });
+
+    el.inputBusca.addEventListener("input", renderizarLista);
+    el.btnAtualizar.addEventListener("click", carregarArquivos);
+    el.btnToggleSelecao.addEventListener("click", () => definirModoSelecao(!modoSelecao));
+
+    el.btnMarcarTodos.addEventListener("click", () => {
+      for (const arq of arquivosFiltrados()) selecionados.add(arq.id);
+      renderizarLista();
+    });
+
+    el.btnLimpar.addEventListener("click", () => {
+      selecionados.clear();
+      renderizarLista();
+    });
+
+    el.btnBaixarSelecionados.addEventListener("click", async () => {
+      const marcados = arquivosCache.filter(a => selecionados.has(a.id));
+      for (const arq of marcados) {
+        await baixarArquivo(arq, false);
+      }
+    });
+
+    el.btnExcluirSelecionados.addEventListener("click", excluirSelecionados);
+
+    el.btnSair.addEventListener("click", () => {
+      senhaAtual = "";
+      arquivosCache = [];
+      selecionados.clear();
+      definirModoSelecao(false);
+      el.inputSenha.value = "";
+      el.telaPainel.classList.add("hidden");
+      el.telaLogin.classList.remove("hidden");
+      limparErro();
+      limparInfo();
+    });
   </script>
 </body>
 </html>
