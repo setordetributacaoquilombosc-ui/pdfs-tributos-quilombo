@@ -41,7 +41,7 @@
     #caixaPrincipal.logado {
       position: relative;
       z-index: 2;
-      max-width: 560px !important;
+      max-width: 580px !important;
       width: 100% !important;
       margin: 0 auto !important;
       background: rgba(12, 34, 16, 0.36) !important;
@@ -141,8 +141,8 @@
       font-size: 14.5px;
       box-sizing: border-box;
     }
-    .barra-lote {
-      display: flex;
+    .barra-selecao {
+      display: none;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
@@ -150,20 +150,31 @@
       margin-bottom: 10px;
       padding: 8px 10px;
       border-radius: 10px;
-      background: rgba(12, 34, 16, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(12, 34, 16, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.25);
       font-size: 12.5px;
     }
-    .barra-lote-acoes {
+    .barra-selecao.ativa {
+      display: flex;
+    }
+    .barra-selecao-acoes {
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
+      align-items: center;
     }
     .btn-mini {
-      padding: 5px 9px;
+      padding: 6px 10px;
       font-size: 12px;
       border-radius: 6px;
       background-color: rgba(46, 125, 50, 0.85);
+    }
+    .btn-baixar-sel {
+      padding: 6px 12px;
+      font-size: 12.5px;
+      border-radius: 6px;
+      background-color: rgba(18, 102, 54, 0.96);
+      border-color: rgba(255, 255, 255, 0.45);
     }
     #loginBox input[type="password"],
     #loginBox input[type="text"],
@@ -216,6 +227,8 @@
     button:disabled { background-color: #9e9e9e; cursor: not-allowed; }
     .btn-sec { background-color: rgba(46, 125, 50, 0.85); padding: 8px 12px; font-size: 13px; }
     .btn-lote { background-color: rgba(20, 90, 50, 0.94); padding: 10px 13px; font-size: 13.5px; }
+    .btn-selecionar { background-color: rgba(38, 108, 66, 0.9); padding: 10px 13px; font-size: 13.5px; }
+    .btn-selecionar.ativo { background-color: rgba(13, 71, 38, 0.98); border-color: #ffffff; }
     .erro {
       color: #ffebee;
       background: rgba(183, 28, 28, 0.85);
@@ -261,12 +274,16 @@
       min-width: 200px;
     }
     .chk-pdf {
+      display: none;
       width: 18px;
       height: 18px;
       margin-top: 2px;
       accent-color: #2e7d32;
       cursor: pointer;
       flex-shrink: 0;
+    }
+    #lista.modo-selecao .chk-pdf {
+      display: inline-block;
     }
     .nome { font-weight: 800; color: #ffffff !important; word-break: break-word; font-size: 14px; }
     .meta { font-size: 12px; color: rgba(255, 255, 255, 0.90) !important; margin-top: 3px; }
@@ -304,14 +321,17 @@
       <div class="linha">
         <input type="text" id="busca" placeholder="Buscar por nome, CPF ou CNPJ..." oninput="filtrarDebounced()">
         <button type="button" onclick="carregarLista()">Atualizar</button>
-        <button type="button" class="btn-lote" id="btnBaixarLote" onclick="baixarEmLote()">📦 Baixar lote</button>
+        <button type="button" class="btn-lote" id="btnBaixarLote" onclick="baixarLoteTodos()">📦 Baixar lote</button>
+        <button type="button" class="btn-selecionar" id="btnSelecionar" onclick="alternarModoSelecao()">☑️ Selecionar arquivos</button>
         <button type="button" class="btn-sec" onclick="sair()">Sair</button>
       </div>
-      <div class="barra-lote">
-        <span id="contador" class="meta" style="margin:0;"></span>
-        <div class="barra-lote-acoes">
-          <button type="button" class="btn-mini" onclick="selecionarTodosVisiveis(true)">Marcar todos da tela</button>
-          <button type="button" class="btn-mini" onclick="selecionarTodosVisiveis(false)">Limpar seleção</button>
+      <div id="contador" class="meta"></div>
+      <div id="barraSelecao" class="barra-selecao">
+        <span id="infoSelecao" class="meta" style="margin:0;">0 selecionado(s)</span>
+        <div class="barra-selecao-acoes">
+          <button type="button" class="btn-mini" onclick="selecionarTodosVisiveis(true)">Marcar todos</button>
+          <button type="button" class="btn-mini" onclick="selecionarTodosVisiveis(false)">Limpar</button>
+          <button type="button" class="btn-baixar-sel" id="btnBaixarSelecionados" onclick="baixarSelecionados()">⬇️ Baixar selecionados</button>
         </div>
       </div>
       <div id="lista" class="lista"></div>
@@ -327,7 +347,8 @@
     let todosArquivos = [];
     let arquivosVisiveis = [];
     let selecionadosIds = new Set();
-    let baixandoLote = false;
+    let modoSelecao = false;
+    let processandoDownload = false;
 
     function alternarSenha() {
       const input = document.getElementById("senha");
@@ -389,6 +410,7 @@
       todosArquivos = [];
       arquivosVisiveis = [];
       selecionadosIds.clear();
+      definirModoSelecao(false);
       mostrarStatusLote("");
       const input = document.getElementById("senha");
       input.value = "";
@@ -399,6 +421,25 @@
       document.getElementById("loginBox").style.display = "block";
       document.getElementById("caixaPrincipal").classList.remove("logado");
       document.getElementById("lista").innerHTML = "";
+    }
+
+    function definirModoSelecao(ativo) {
+      modoSelecao = ativo;
+      const barra = document.getElementById("barraSelecao");
+      const lista = document.getElementById("lista");
+      const btn = document.getElementById("btnSelecionar");
+      barra.classList.toggle("ativa", ativo);
+      lista.classList.toggle("modo-selecao", ativo);
+      btn.classList.toggle("ativo", ativo);
+      btn.innerText = ativo ? "✖️ Cancelar seleção" : "☑️ Selecionar arquivos";
+      atualizarInfoSelecao();
+    }
+
+    function alternarModoSelecao() {
+      const proximo = !modoSelecao;
+      if (!proximo) selecionadosIds.clear();
+      definirModoSelecao(proximo);
+      renderizarLista(arquivosVisiveis);
     }
 
     function normalizarTexto(s) {
@@ -470,18 +511,16 @@
       }
     }
 
-    function atualizarContador() {
-      const totalTela = arquivosVisiveis.length;
+    function atualizarInfoSelecao() {
       const marcadosTela = arquivosVisiveis.filter(a => selecionadosIds.has(String(a.id))).length;
-      const sufixo = marcadosTela > 0 ? ` • ${marcadosTela} selecionado(s)` : " • lote baixará todos da tela";
-      document.getElementById("contador").innerText = `${totalTela} PDF(s) encontrado(s)${sufixo}`;
+      document.getElementById("infoSelecao").innerText = `${marcadosTela} arquivo(s) selecionado(s)`;
     }
 
     function alternarSelecao(id, checked) {
       const chave = String(id);
       if (checked) selecionadosIds.add(chave);
       else selecionadosIds.delete(chave);
-      atualizarContador();
+      atualizarInfoSelecao();
     }
 
     function selecionarTodosVisiveis(marcar) {
@@ -496,7 +535,9 @@
     function renderizarLista(arquivos) {
       arquivosVisiveis = arquivos || [];
       const listaEl = document.getElementById("lista");
-      atualizarContador();
+      listaEl.classList.toggle("modo-selecao", modoSelecao);
+      document.getElementById("contador").innerText = `${arquivosVisiveis.length} PDF(s) encontrado(s)`;
+      atualizarInfoSelecao();
       if (!arquivosVisiveis.length) {
         listaEl.innerHTML = '<div class="vazio">Nenhum PDF encontrado para esse filtro.</div>';
         return;
@@ -560,27 +601,26 @@
       }
     }
 
-    async function baixarEmLote() {
-      if (baixandoLote) return;
+    async function executarFilaDownload(alvo, rotulo) {
+      if (processandoDownload) return;
       mostrarErro("");
 
-      const marcados = arquivosVisiveis.filter(arq => selecionadosIds.has(String(arq.id)));
-      const alvo = marcados.length > 0 ? marcados : arquivosVisiveis;
-
       if (!alvo.length) {
-        return mostrarErro("Nenhum PDF na tela para baixar em lote.");
+        return mostrarErro("Nenhum PDF encontrado para baixar.");
       }
 
-      baixandoLote = true;
-      const btn = document.getElementById("btnBaixarLote");
-      btn.disabled = true;
+      processandoDownload = true;
+      const btnLote = document.getElementById("btnBaixarLote");
+      const btnSel = document.getElementById("btnBaixarSelecionados");
+      btnLote.disabled = true;
+      btnSel.disabled = true;
 
       let concluidos = 0;
       let falhas = 0;
 
       for (let i = 0; i < alvo.length; i++) {
         const arq = alvo[i];
-        mostrarStatusLote(`Baixando lote: ${i + 1} de ${alvo.length} (${arq.nome})...`);
+        mostrarStatusLote(`${rotulo}: ${i + 1} de ${alvo.length} (${arq.nome})...`);
         try {
           const blob = await buscarPdfBlob(arq.id);
           dispararDownloadBlob(blob, arq.nome);
@@ -593,14 +633,27 @@
         }
       }
 
-      baixandoLote = false;
-      btn.disabled = false;
+      processandoDownload = false;
+      btnLote.disabled = false;
+      btnSel.disabled = false;
 
       if (falhas > 0) {
-        mostrarStatusLote(`Lote concluído: ${concluidos} baixado(s), ${falhas} com falha.`);
+        mostrarStatusLote(`${rotulo} concluído: ${concluidos} baixado(s), ${falhas} com falha.`);
       } else {
-        mostrarStatusLote(`Lote concluído: ${concluidos} PDF(s) enviado(s) para download.`);
+        mostrarStatusLote(`${rotulo} concluído: ${concluidos} PDF(s) enviado(s) para download.`);
       }
+    }
+
+    function baixarLoteTodos() {
+      executarFilaDownload(arquivosVisiveis, "Baixando lote (todos)");
+    }
+
+    function baixarSelecionados() {
+      const marcados = arquivosVisiveis.filter(arq => selecionadosIds.has(String(arq.id)));
+      if (!marcados.length) {
+        return mostrarErro("Marque pelo menos um PDF para baixar os selecionados.");
+      }
+      executarFilaDownload(marcados, "Baixando selecionados");
     }
 
     function escapeHtml(s) {
