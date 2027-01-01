@@ -141,29 +141,35 @@
       font-size: 14.5px;
       box-sizing: border-box;
     }
-    .barra-lote {
-      display: flex;
+    .barra-selecao {
+      display: none;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
       margin-bottom: 10px;
-      padding: 8px 10px;
+      padding: 9px 11px;
       border-radius: 10px;
-      background: rgba(12, 34, 16, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(12, 34, 16, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.25);
       font-size: 12.5px;
     }
-    .barra-lote-acoes {
+    .barra-selecao.ativa {
+      display: flex;
+    }
+    .barra-selecao-acoes {
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
     }
     .btn-mini {
-      padding: 5px 9px;
+      padding: 6px 10px;
       font-size: 12px;
       border-radius: 6px;
-      background-color: rgba(46, 125, 50, 0.85);
+      background-color: rgba(46, 125, 50, 0.88);
+    }
+    .btn-baixar-sel {
+      background-color: rgba(20, 90, 50, 0.96);
     }
     #loginBox input[type="password"],
     #loginBox input[type="text"],
@@ -215,7 +221,6 @@
     button:hover { background-color: #144718; }
     button:disabled { background-color: #9e9e9e; cursor: not-allowed; }
     .btn-sec { background-color: rgba(46, 125, 50, 0.85); padding: 8px 12px; font-size: 13px; }
-    .btn-lote { background-color: rgba(20, 90, 50, 0.94); padding: 10px 13px; font-size: 13.5px; }
     .erro {
       color: #ffebee;
       background: rgba(183, 28, 28, 0.85);
@@ -261,12 +266,16 @@
       min-width: 200px;
     }
     .chk-pdf {
+      display: none;
       width: 18px;
       height: 18px;
       margin-top: 2px;
       accent-color: #2e7d32;
       cursor: pointer;
       flex-shrink: 0;
+    }
+    body.modo-selecao .chk-pdf {
+      display: inline-block;
     }
     .nome { font-weight: 800; color: #ffffff !important; word-break: break-word; font-size: 14px; }
     .meta { font-size: 12px; color: rgba(255, 255, 255, 0.90) !important; margin-top: 3px; }
@@ -304,16 +313,20 @@
       <div class="linha">
         <input type="text" id="busca" placeholder="Buscar por nome, CPF ou CNPJ..." oninput="filtrarDebounced()">
         <button type="button" onclick="carregarLista()">Atualizar</button>
-        <button type="button" class="btn-lote" id="btnBaixarLote" onclick="baixarEmLote()">📦 Baixar lote</button>
+        <button type="button" class="btn-sec" id="btnSelecionar" onclick="alternarModoSelecao()">Selecionar arquivos</button>
         <button type="button" class="btn-sec" onclick="sair()">Sair</button>
       </div>
-      <div class="barra-lote">
-        <span id="contador" class="meta" style="margin:0;"></span>
-        <div class="barra-lote-acoes">
-          <button type="button" class="btn-mini" onclick="selecionarTodosVisiveis(true)">Marcar todos da tela</button>
-          <button type="button" class="btn-mini" onclick="selecionarTodosVisiveis(false)">Limpar seleção</button>
+
+      <div id="barraSelecao" class="barra-selecao">
+        <span id="contadorSelecao" class="meta" style="margin:0;">0 selecionado(s)</span>
+        <div class="barra-selecao-acoes">
+          <button type="button" class="btn-mini" onclick="selecionarTodosVisiveis(true)">Marcar todos</button>
+          <button type="button" class="btn-mini" onclick="selecionarTodosVisiveis(false)">Limpar</button>
+          <button type="button" class="btn-mini btn-baixar-sel" id="btnBaixarSelecionados" onclick="baixarSelecionados()" disabled>⬇️ Baixar selecionados</button>
         </div>
       </div>
+
+      <div id="contador" class="meta"></div>
       <div id="lista" class="lista"></div>
     </div>
   </div>
@@ -327,6 +340,7 @@
     let todosArquivos = [];
     let arquivosVisiveis = [];
     let selecionadosIds = new Set();
+    let modoSelecao = false;
     let baixandoLote = false;
 
     function alternarSenha() {
@@ -389,6 +403,7 @@
       todosArquivos = [];
       arquivosVisiveis = [];
       selecionadosIds.clear();
+      definirModoSelecao(false);
       mostrarStatusLote("");
       const input = document.getElementById("senha");
       input.value = "";
@@ -470,18 +485,34 @@
       }
     }
 
-    function atualizarContador() {
+    function atualizarContadores() {
       const totalTela = arquivosVisiveis.length;
       const marcadosTela = arquivosVisiveis.filter(a => selecionadosIds.has(String(a.id))).length;
-      const sufixo = marcadosTela > 0 ? ` • ${marcadosTela} selecionado(s)` : " • lote baixará todos da tela";
-      document.getElementById("contador").innerText = `${totalTela} PDF(s) encontrado(s)${sufixo}`;
+      document.getElementById("contador").innerText = `${totalTela} PDF(s) encontrado(s)`;
+      document.getElementById("contadorSelecao").innerText = `${marcadosTela} selecionado(s)`;
+      document.getElementById("btnBaixarSelecionados").disabled = baixandoLote || marcadosTela === 0;
+    }
+
+    function definirModoSelecao(ativo) {
+      modoSelecao = ativo;
+      document.body.classList.toggle("modo-selecao", ativo);
+      document.getElementById("barraSelecao").classList.toggle("ativa", ativo);
+      document.getElementById("btnSelecionar").innerText = ativo ? "Cancelar seleção" : "Selecionar arquivos";
+      if (!ativo) {
+        selecionadosIds.clear();
+      }
+      renderizarLista(arquivosVisiveis);
+    }
+
+    function alternarModoSelecao() {
+      definirModoSelecao(!modoSelecao);
     }
 
     function alternarSelecao(id, checked) {
       const chave = String(id);
       if (checked) selecionadosIds.add(chave);
       else selecionadosIds.delete(chave);
-      atualizarContador();
+      atualizarContadores();
     }
 
     function selecionarTodosVisiveis(marcar) {
@@ -496,7 +527,7 @@
     function renderizarLista(arquivos) {
       arquivosVisiveis = arquivos || [];
       const listaEl = document.getElementById("lista");
-      atualizarContador();
+      atualizarContadores();
       if (!arquivosVisiveis.length) {
         listaEl.innerHTML = '<div class="vazio">Nenhum PDF encontrado para esse filtro.</div>';
         return;
@@ -514,8 +545,7 @@
               </div>
             </div>
             <div class="acoes">
-              <button type="button" class="btn-sec" onclick="abrirOuBaixar('${escapeJs(arq.id)}', '${escapeJs(arq.nome)}', true)">👁️ Abrir</button>
-              <button type="button" class="btn-sec" onclick="abrirOuBaixar('${escapeJs(arq.id)}', '${escapeJs(arq.nome)}', false)">⬇️ Baixar</button>
+              <button type="button" class="btn-sec" onclick="abrirPdf('${escapeJs(arq.id)}')">👁️ Abrir</button>
             </div>
           </div>
         `;
@@ -544,43 +574,36 @@
       return new Blob([bytes], { type: "application/pdf" });
     }
 
-    async function abrirOuBaixar(id, nome, abrirEmAba) {
+    async function abrirPdf(id) {
       mostrarErro("");
       try {
         const blob = await buscarPdfBlob(id);
-        if (abrirEmAba) {
-          const url = URL.createObjectURL(blob);
-          window.open(url, "_blank");
-          setTimeout(() => URL.revokeObjectURL(url), 60000);
-        } else {
-          dispararDownloadBlob(blob, nome);
-        }
+        const url = URL.createObjectURL(blob);
+        window.open(url, "_blank");
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
       } catch (err) {
-        mostrarErro("Erro ao baixar PDF: " + err.message);
+        mostrarErro("Erro ao abrir PDF: " + err.message);
       }
     }
 
-    async function baixarEmLote() {
+    async function baixarSelecionados() {
       if (baixandoLote) return;
       mostrarErro("");
 
-      const marcados = arquivosVisiveis.filter(arq => selecionadosIds.has(String(arq.id)));
-      const alvo = marcados.length > 0 ? marcados : arquivosVisiveis;
-
+      const alvo = arquivosVisiveis.filter(arq => selecionadosIds.has(String(arq.id)));
       if (!alvo.length) {
-        return mostrarErro("Nenhum PDF na tela para baixar em lote.");
+        return mostrarErro("Marque pelo menos um PDF para baixar.");
       }
 
       baixandoLote = true;
-      const btn = document.getElementById("btnBaixarLote");
-      btn.disabled = true;
+      atualizarContadores();
 
       let concluidos = 0;
       let falhas = 0;
 
       for (let i = 0; i < alvo.length; i++) {
         const arq = alvo[i];
-        mostrarStatusLote(`Baixando lote: ${i + 1} de ${alvo.length} (${arq.nome})...`);
+        mostrarStatusLote(`Baixando selecionados: ${i + 1} de ${alvo.length} (${arq.nome})...`);
         try {
           const blob = await buscarPdfBlob(arq.id);
           dispararDownloadBlob(blob, arq.nome);
@@ -594,12 +617,12 @@
       }
 
       baixandoLote = false;
-      btn.disabled = false;
+      atualizarContadores();
 
       if (falhas > 0) {
-        mostrarStatusLote(`Lote concluído: ${concluidos} baixado(s), ${falhas} com falha.`);
+        mostrarStatusLote(`Download concluído: ${concluidos} baixado(s), ${falhas} com falha.`);
       } else {
-        mostrarStatusLote(`Lote concluído: ${concluidos} PDF(s) enviado(s) para download.`);
+        mostrarStatusLote(`Download concluído: ${concluidos} PDF(s) selecionado(s) baixado(s).`);
       }
     }
 
