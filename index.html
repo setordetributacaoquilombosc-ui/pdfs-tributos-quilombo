@@ -11,20 +11,20 @@
     #bg-layer { position: fixed; inset: 0; width: 100%; height: 100dvh; background: linear-gradient(180deg, #e7efe7 0%, #c8dac8 100%); z-index: 0; pointer-events: none; overflow: hidden; }
     #bg-layer img { width: 100%; height: 100%; object-fit: cover; object-position: center center; display: block; }
     #caixaPrincipal, #caixaPrincipal.logado { position: relative; z-index: 2; max-width: 560px !important; width: 100% !important; margin: 0 auto !important; background: rgba(12, 34, 16, 0.36) !important; backdrop-filter: blur(6px) !important; -webkit-backdrop-filter: blur(6px) !important; padding: 22px 20px !important; border-radius: 16px !important; box-shadow: 0 12px 36px rgba(0,0,0,0.32) !important; border: 1px solid rgba(255,255,255,0.35) !important; border-top: 6px solid rgba(46, 125, 50, 0.9) !important; color: #ffffff !important; box-sizing: border-box; }
-    #caixaPrincipal h2 { color: #ffffff !important; text-shadow: 0 2px 8px rgba(0,0,0,0.85) !important; text-align: center; margin: 0 0 8px; font-size: 20px; line-height: 1.3; font-weight: 800; }
-    p.sub { text-align: center; color: rgba(255,255,255,0.96); text-shadow: 0 1px 6px rgba(0,0,0,0.85); font-weight: 500; font-size: 13.5px; line-height: 1.45; margin: 0 0 18px; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.28); }
+    #caixaPrincipal h2 { color: #ffffff !important; text-shadow: 0 2px 8px rgba(0,0,0,0.85) !important; text-align: center; margin: 0 0 18px; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.28); font-size: 20px; line-height: 1.3; font-weight: 800; }
     .linha-login { display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
     .campo-senha { position: relative; display: flex; align-items: center; width: 240px; max-width: 100%; }
     .campo-senha input { width: 100%; padding: 10px 42px 10px 12px; border-radius: 8px; font-size: 14.5px; box-sizing: border-box; }
     .btn-olho { position: absolute; right: 6px; z-index: 3; display: inline-flex; align-items: center; justify-content: center; background: transparent !important; border: none !important; padding: 5px; line-height: 1; cursor: pointer; color: rgba(255, 255, 255, 0.92); box-shadow: none; }
     .btn-olho:hover { background: rgba(255, 255, 255, 0.14) !important; border-radius: 6px; }
     .btn-olho svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
-    .linha { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; align-items: center; }
-    .linha input { flex: 1; min-width: 180px; padding: 10px 12px; border-radius: 8px; font-size: 14.5px; box-sizing: border-box; }
-    .barra-selecao { display: none; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; padding: 9px 11px; border-radius: 10px; background: rgba(12, 34, 16, 0.45); border: 1px solid rgba(255, 255, 255, 0.25); font-size: 12.5px; }
+    .linha { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+    .linha input { width: 100%; padding: 10px 12px; border-radius: 8px; font-size: 14.5px; box-sizing: border-box; }
+    .linha-botoes { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .barra-selecao { display: none; flex-direction: column; gap: 8px; margin-bottom: 10px; padding: 9px 11px; border-radius: 10px; background: rgba(12, 34, 16, 0.45); border: 1px solid rgba(255, 255, 255, 0.25); font-size: 12.5px; }
     .barra-selecao.ativa { display: flex; }
-    .barra-selecao-acoes { display: flex; gap: 6px; flex-wrap: wrap; }
-    .btn-mini { padding: 6px 10px; font-size: 12px; border-radius: 6px; background-color: rgba(46, 125, 50, 0.88); }
+    .barra-selecao-acoes { display: flex; gap: 5px; flex-wrap: nowrap; align-items: center; width: 100%; }
+    .btn-mini { padding: 6px 8px; font-size: 11.5px; border-radius: 6px; background-color: rgba(46, 125, 50, 0.88); flex: 1 1 auto; text-align: center; }
     .btn-baixar-sel { background-color: rgba(20, 90, 50, 0.96); }
     .btn-excluir-sel { background-color: rgba(183, 28, 28, 0.92); }
     .btn-excluir-sel:hover:not(:disabled) { background-color: #9e1717; }
@@ -57,7 +57,6 @@
   </div>
   <div id="caixaPrincipal">
     <h2>Declarações Eletrônicas de Dados Cadastrais Preenchidas - Setor de Tributação - Prefeitura de Quilombo/SC</h2>
-    <p class="sub" id="subLogin">Para acessar as declarações de dados cadastrais dos contribuintes, favor informar a senha de acesso no campo abaixo:</p>
 
     <div id="erro" class="erro"></div>
 
@@ -76,9 +75,11 @@
     <div id="painel">
       <div class="linha">
         <input type="text" id="busca" placeholder="Buscar por nome, CPF ou CNPJ..." oninput="filtrarDebounced()">
-        <button type="button" onclick="carregarLista()">Atualizar</button>
-        <button type="button" class="btn-sec" id="btnSelecionar" onclick="alternarModoSelecao()">Selecionar arquivos</button>
-        <button type="button" class="btn-sec" onclick="sair()">Sair</button>
+        <div class="linha-botoes">
+          <button type="button" onclick="carregarLista()">Atualizar</button>
+          <button type="button" class="btn-sec" id="btnSelecionar" onclick="alternarModoSelecao()">Selecionar arquivos</button>
+          <button type="button" class="btn-sec" onclick="sair()">Sair</button>
+        </div>
       </div>
 
       <div id="barraSelecao" class="barra-selecao">
@@ -151,7 +152,6 @@
       btn.disabled = false; btn.innerText = "Acessar";
       if (ok) {
         document.getElementById("loginBox").style.display = "none";
-        document.getElementById("subLogin").style.display = "none";
         document.getElementById("painel").style.display = "block";
         document.getElementById("caixaPrincipal").classList.add("logado");
       }
@@ -162,7 +162,7 @@
       definirModoSelecao(false); mostrarStatusLote("");
       const input = document.getElementById("senha"); input.value = ""; input.type = "password";
       document.getElementById("btnOlho").innerHTML = ICONE_OLHO_ABERTO;
-      document.getElementById("painel").style.display = "none"; document.getElementById("subLogin").style.display = "block";
+      document.getElementById("painel").style.display = "none";
       document.getElementById("loginBox").style.display = "block"; document.getElementById("caixaPrincipal").classList.remove("logado");
       document.getElementById("lista").innerHTML = "";
     }
