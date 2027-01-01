@@ -344,7 +344,6 @@
       mostrarErro("");
       const alvo = arquivosVisiveis.filter(arq => selecionadosIds.has(String(arq.id)));
       if (!alvo.length) return mostrarErro("Marque pelo menos um PDF para baixar.");
-      for (const arq of alvo) selecionadosIds.delete(String(arq.id));
       atualizarContadores();
       setTimeout(async () => {
         for (let i = 0; i < alvo.length; i++) {
