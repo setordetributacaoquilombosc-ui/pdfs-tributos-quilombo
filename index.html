@@ -189,7 +189,7 @@
     async function carregarLista() {
       const termo = document.getElementById("busca").value.trim();
       const listaEl = document.getElementById("lista");
-      listaEl.innerHTML = '<div class="vazio">Carregando PDF (s)...</div>';
+      listaEl.innerHTML = '<div class="vazio">Carregando PDF(s)</div>';
       try {
         const dados = await chamarApi({ acao: "listar", senha: senhaAtual });
         if (!dados.ok) { mostrarErro(dados.erro || "Falha ao carregar."); listaEl.innerHTML = ""; return false; }
@@ -228,7 +228,11 @@
       arquivosVisiveis = arquivos || [];
       const listaEl = document.getElementById("lista");
       atualizarContadores();
-      if (!arquivosVisiveis.length) { listaEl.innerHTML = '<div class="vazio">Nenhum PDF encontrado para esse filtro.</div>'; return; }
+      if (!arquivosVisiveis.length) {
+        const termo = document.getElementById("busca").value.trim();
+        listaEl.innerHTML = termo ? '<div class="vazio">Nenhum PDF encontrado para esse filtro.</div>' : "";
+        return;
+      }
       listaEl.innerHTML = arquivosVisiveis.map(arq => {
         const docExtra = [arq.cpf, arq.cnpj, arq.documento].filter(Boolean).join(" • ");
         const checked = selecionadosIds.has(String(arq.id)) ? "checked" : "";
