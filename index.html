@@ -10,45 +10,45 @@
     body { font-family: 'Segoe UI', Arial, sans-serif; background-color: transparent; margin: 0; padding: 25px 15px; color: #fff; position: relative; min-height: 100dvh; box-sizing: border-box; }
     #bg-layer { position: fixed; inset: 0; width: 100%; height: 100dvh; background: linear-gradient(180deg, #e7efe7 0%, #c8dac8 100%); z-index: 0; pointer-events: none; overflow: hidden; }
     #bg-layer img { width: 100%; height: 100%; object-fit: cover; object-position: center center; display: block; }
-    #caixaPrincipal, #caixaPrincipal.logado { position: relative; z-index: 2; max-width: 560px !important; width: 100% !important; margin: 0 auto !important; background: rgba(255, 255, 255, 0.35) !important; backdrop-filter: blur(10px) !important; -webkit-backdrop-filter: blur(10px) !important; padding: 22px 20px !important; border-radius: 16px !important; box-shadow: 0 12px 36px rgba(0,0,0,0.32) !important; border: 1px solid rgba(255,255,255,0.8) !important; border-top: 8px solid #1b5e20 !important; color: #ffffff !important; box-sizing: border-box; }
-    #caixaPrincipal h2 { color: #ffffff !important; text-shadow: 0 2px 10px rgba(0,0,0,0.72) !important; text-align: justify; text-align-last: center; margin: 0 0 18px; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.65); font-size: 20px; line-height: 1.3; font-weight: 800; }
+    #caixaPrincipal, #caixaPrincipal.logado { position: relative; z-index: 2; max-width: 560px !important; width: 100% !important; margin: 0 auto !important; background: rgba(255, 255, 255, 0.35) !important; backdrop-filter: blur(6px) !important; -webkit-backdrop-filter: blur(6px) !important; padding: 22px 20px !important; border-radius: 16px !important; box-shadow: 0 12px 36px rgba(0,0,0,0.32) !important; border: 1px solid rgba(255,255,255,0.55) !important; border-top: 8px solid #1b5e20 !important; color: #ffffff !important; box-sizing: border-box; }
+    #caixaPrincipal h2 { color: #ffffff !important; text-shadow: 0 2px 10px rgba(0,0,0,0.68) !important; text-align: justify; text-align-last: center; margin: 0 0 18px; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.45); font-size: 20px; line-height: 1.3; font-weight: 800; }
     .linha-login { display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
     .campo-senha { position: relative; display: flex; align-items: center; width: 240px; max-width: 100%; }
     .campo-senha input { width: 100%; padding: 10px 42px 10px 12px; border-radius: 8px; font-size: 14.5px; box-sizing: border-box; }
     .btn-olho { position: absolute; right: 6px; z-index: 3; display: inline-flex; align-items: center; justify-content: center; background: transparent !important; border: none !important; padding: 5px; line-height: 1; cursor: pointer; color: rgba(255, 255, 255, 0.95); box-shadow: none; }
-    .btn-olho:hover { background: rgba(255, 255, 255, 0.18) !important; border-radius: 6px; }
+    .btn-olho:hover { background: rgba(255, 255, 255, 0.16) !important; border-radius: 6px; }
     .btn-olho svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
     .linha { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
     .linha input { width: 100%; padding: 10px 12px; border-radius: 8px; font-size: 14.5px; box-sizing: border-box; }
     .linha-botoes { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; align-items: center; }
-    .barra-selecao { display: none; flex-direction: column; gap: 8px; margin-bottom: 10px; padding: 9px 11px; border-radius: 10px; background: rgba(255, 255, 255, 0.28); border: 1px solid rgba(255, 255, 255, 0.65); font-size: 12.5px; }
+    .barra-selecao { display: none; flex-direction: column; gap: 8px; margin-bottom: 10px; padding: 9px 11px; border-radius: 10px; background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.45); font-size: 12.5px; }
     .barra-selecao.ativa { display: flex; }
     .barra-selecao-acoes { display: flex; gap: 5px; flex-wrap: nowrap; align-items: center; width: 100%; }
-    .btn-mini { padding: 6px 8px; font-size: 11.5px; border-radius: 6px; background-color: rgba(27, 94, 32, 0.88); flex: 1 1 auto; text-align: center; }
-    .btn-baixar-sel { background-color: rgba(20, 90, 50, 0.95); }
-    .btn-excluir-sel { background-color: rgba(183, 28, 28, 0.92); }
+    .btn-mini { padding: 6px 8px; font-size: 11.5px; border-radius: 6px; background-color: rgba(27, 94, 32, 0.86); flex: 1 1 auto; text-align: center; }
+    .btn-baixar-sel { background-color: rgba(20, 90, 50, 0.92); }
+    .btn-excluir-sel { background-color: rgba(183, 28, 28, 0.88); }
     .btn-excluir-sel:hover:not(:disabled) { background-color: #9e1717; }
-    #loginBox input[type="password"], #loginBox input[type="text"], #painel input[type="text"] { -webkit-appearance: none; appearance: none; background: rgba(255, 255, 255, 0.35) !important; background-color: rgba(255, 255, 255, 0.35) !important; border: 1.5px solid rgba(255, 255, 255, 0.88) !important; color: #ffffff !important; text-shadow: 0 1px 4px rgba(0,0,0,0.55); font-weight: 700; outline: none; }
+    #loginBox input[type="password"], #loginBox input[type="text"], #painel input[type="text"] { -webkit-appearance: none; appearance: none; background: rgba(255, 255, 255, 0.22) !important; background-color: rgba(255, 255, 255, 0.22) !important; border: 1.5px solid rgba(255, 255, 255, 0.78) !important; color: #ffffff !important; text-shadow: 0 1px 4px rgba(0,0,0,0.45); font-weight: 700; outline: none; }
     #loginBox input::-ms-reveal, #loginBox input::-ms-clear { display: none; }
     #loginBox input::placeholder, #painel input::placeholder { color: rgba(255, 255, 255, 0.92); font-weight: 600; }
-    #loginBox input:focus, #painel input:focus { background: rgba(255, 255, 255, 0.48) !important; border-color: #ffffff !important; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.32); }
-    input:-webkit-autofill, input:-webkit-autofill:focus { -webkit-box-shadow: 0 0 0 1000px rgba(255, 255, 255, 0.38) inset !important; -webkit-text-fill-color: #ffffff !important; transition: background-color 9999s ease-in-out 0s; }
-    button { position: relative; z-index: 2; background-color: rgba(27, 94, 32, 0.9); color: #fff; padding: 10px 14px; border: 1px solid rgba(255,255,255,0.45); border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; touch-action: manipulation; white-space: nowrap; box-shadow: 0 4px 14px rgba(0,0,0,0.22); }
+    #loginBox input:focus, #painel input:focus { background: rgba(255, 255, 255, 0.34) !important; border-color: #ffffff !important; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.24); }
+    input:-webkit-autofill, input:-webkit-autofill:focus { -webkit-box-shadow: 0 0 0 1000px rgba(255, 255, 255, 0.28) inset !important; -webkit-text-fill-color: #ffffff !important; transition: background-color 9999s ease-in-out 0s; }
+    button { position: relative; z-index: 2; background-color: rgba(27, 94, 32, 0.88); color: #fff; padding: 10px 14px; border: 1px solid rgba(255,255,255,0.35); border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; touch-action: manipulation; white-space: nowrap; box-shadow: 0 4px 14px rgba(0,0,0,0.22); }
     button:hover:not(:disabled) { background-color: #144718; }
-    button:disabled { background-color: rgba(120, 130, 122, 0.78); cursor: not-allowed; }
-    .btn-sec { background-color: rgba(46, 125, 50, 0.88); padding: 8px 12px; font-size: 13px; }
+    button:disabled { background-color: rgba(138, 148, 140, 0.72); cursor: not-allowed; }
+    .btn-sec { background-color: rgba(46, 125, 50, 0.85); padding: 8px 12px; font-size: 13px; }
     .erro { color: #ffebee; background: rgba(183, 28, 28, 0.88); padding: 10px 12px; border-radius: 8px; font-weight: 700; display: none; margin-bottom: 14px; font-size: 13.5px; text-align: center; }
     .status-lote { display: none !important; }
     #painel { display: none; }
     .lista { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
-    .item { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; background: rgba(255, 255, 255, 0.28) !important; backdrop-filter: blur(6px); border: 1px solid rgba(255, 255, 255, 0.65) !important; border-radius: 10px; padding: 10px 12px; }
+    .item { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; background: rgba(255, 255, 255, 0.18) !important; border: 1px solid rgba(255, 255, 255, 0.45) !important; border-radius: 10px; padding: 10px 12px; }
     .item-esq { display: flex; align-items: flex-start; gap: 10px; flex: 1; min-width: 200px; }
     .chk-pdf { display: none; width: 18px; height: 18px; margin-top: 2px; accent-color: #1b5e20; cursor: pointer; flex-shrink: 0; }
     body.modo-selecao .chk-pdf { display: inline-block; }
-    .nome { font-weight: 800; color: #ffffff !important; text-shadow: 0 1px 5px rgba(0,0,0,0.65); word-break: break-word; font-size: 14px; }
-    .meta { font-size: 12px; color: rgba(255, 255, 255, 0.95) !important; text-shadow: 0 1px 4px rgba(0,0,0,0.55); margin-top: 3px; }
+    .nome { font-weight: 800; color: #ffffff !important; text-shadow: 0 1px 6px rgba(0,0,0,0.62); word-break: break-word; font-size: 14px; }
+    .meta { font-size: 12px; color: rgba(255, 255, 255, 0.96) !important; text-shadow: 0 1px 5px rgba(0,0,0,0.55); margin-top: 3px; }
     .acoes { display: flex; gap: 6px; }
-    .vazio { text-align: center; color: #ffffff; text-shadow: 0 1px 5px rgba(0,0,0,0.65); padding: 16px; font-weight: 600; font-size: 13.5px; }
+    .vazio { text-align: center; color: #ffffff; text-shadow: 0 1px 6px rgba(0,0,0,0.62); padding: 16px; font-weight: 600; font-size: 13.5px; }
 
     @media (max-width: 600px) {
       html, body {
