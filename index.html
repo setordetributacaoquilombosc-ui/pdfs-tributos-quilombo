@@ -1,542 +1,161 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Declarações de Dados Cadastrais Preenchidas - Setor de Tributos - Quilombo - SC</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Setor de Tributos — Quilombo/SC</title>
   <style>
-    :root {
-      --bg-overlay: rgba(12, 28, 17, 0.72);
-      --card-bg: rgba(20, 46, 28, 0.88);
-      --card-border: rgba(167, 243, 208, 0.22);
-      --item-bg: rgba(15, 38, 22, 0.9);
-      --text: #f3faf5;
-      --muted: #cde2d3;
-      --green: #1f7a3e;
-      --green-hover: #27944c;
-      --red: #b92b27;
-      --red-hover: #d13530;
-      --danger-banner: #9e1f1b;
-      --info-banner: #1f6f39;
+    body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #1b5e20; margin: 0; padding: 25px 15px; color: #000; position: relative; min-height: 100dvh; }
+    body::before { content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 100dvh; background-image: url('praca.jpg'); background-size: 100% 100%; background-position: center center; background-repeat: no-repeat; filter: contrast(1.04) saturate(1.08); z-index: -1; }
+    @media (max-width: 900px) and (orientation: portrait) {
+      body::before {
+        background-image: url('fundo-celular.jpeg?v=6');
+        background-size: 100% 100%;
+        background-position: center center;
+        background-repeat: no-repeat;
+        filter: none;
+      }
     }
-
-    *, *::before, *::after { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      color: var(--text);
-      background:
-        linear-gradient(var(--bg-overlay), var(--bg-overlay)),
-        url("https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1600&q=60") center / cover fixed no-repeat;
-      display: flex;
-      justify-content: center;
-      padding: 28px 14px 48px;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 780px;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 18px;
-      padding: 24px 20px;
-      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
-      backdrop-filter: blur(8px);
-    }
-
-    h1 {
-      margin: 0 0 18px;
-      text-align: center;
-      font-size: clamp(1.2rem, 2.5vw, 1.6rem);
-      line-height: 1.3;
-    }
-
-    .banner {
-      display: none;
-      padding: 12px 16px;
-      border-radius: 10px;
-      margin-bottom: 12px;
-      font-weight: 600;
-      text-align: center;
-    }
-    .banner.erro.visivel { display: block; background: var(--danger-banner); color: #fff; }
-    .banner.info.visivel { display: block; background: var(--info-banner); color: #fff; }
-
-    .login-box, .toolbar, .batch-bar, .list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .toolbar {
-      flex-direction: row;
-      flex-wrap: wrap;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-
-    .toolbar input[type="search"],
-    .login-box input[type="password"] {
-      flex: 1 1 210px;
-      padding: 11px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--card-border);
-      background: rgba(9, 24, 14, 0.85);
-      color: var(--text);
-      font-size: 0.95rem;
-      outline: none;
-    }
-
-    button {
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: #fff;
-      background: var(--green);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: background 0.15s ease, opacity 0.15s ease;
-    }
-
-    button:hover:not(:disabled) { background: var(--green-hover); }
-    button:disabled { opacity: 0.55; cursor: not-allowed; }
-    button.danger { background: var(--red); }
-    button.danger:hover:not(:disabled) { background: var(--red-hover); }
-    button.secondary { background: rgba(255, 255, 255, 0.14); }
-    button.secondary:hover:not(:disabled) { background: rgba(255, 255, 255, 0.24); }
-
-    .meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px;
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-bottom: 8px;
-    }
-
-    .batch-bar {
-      display: none;
-      background: rgba(10, 27, 15, 0.72);
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 12px;
-    }
-    .batch-bar.ativo { display: flex; }
-
-    .batch-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .list { margin-top: 6px; }
-
-    .item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 14px 16px;
-      border-radius: 12px;
-      background: var(--item-bg);
-      border: 1px solid var(--card-border);
-    }
-
-    .item-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-      flex: 1;
-    }
-
-    .chk {
-      display: none;
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
-      border: 2px solid #9ad6ae;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      cursor: pointer;
-      background: transparent;
-      color: #fff;
-      font-weight: 700;
-    }
-
-    body.modo-selecao .chk { display: inline-flex; }
-    .item.selecionado .chk {
-      background: var(--green);
-      border-color: #6ee7b7;
-    }
-
-    .item-info { min-width: 0; }
-    .item-nome {
-      font-weight: 700;
-      font-size: 1rem;
-      word-break: break-word;
-    }
-    .item-meta {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-top: 3px;
-    }
-
-    .item-actions {
-      display: flex;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .hidden { display: none !important; }
+    .container { max-width: 550px; margin: 0 auto; background: rgba(255, 255, 255, 0.35); padding: 30px; border-radius: 16px; box-shadow: 0 12px 36px rgba(0,0,0,0.32); border-top: 8px solid #1b5e20; border-left: 1px solid rgba(255,255,255,0.8); border-right: 1px solid rgba(255,255,255,0.8); border-bottom: 1px solid rgba(255,255,255,0.8); }
+    h2 { color: #0b330f; text-align: center; margin-top: 5px; margin-bottom: 5px; font-size: 24px; font-weight: 800; text-shadow: 0 0 10px #fff, 0 0 16px #fff, 0 1px 2px #fff; }
+    p.sub { text-align: center; color: #000; font-weight: 700; font-size: 14px; margin-bottom: 25px; border-bottom: 1px solid rgba(255,255,255,0.8); padding-bottom: 15px; text-shadow: 0 0 8px #fff, 0 0 14px #fff; }
+    label { display: block; font-weight: 800; margin-top: 15px; margin-bottom: 5px; font-size: 14px; color: #000; text-shadow: 0 0 8px #fff, 0 0 12px #fff, 0 0 16px #fff; }
+    input, select { width: 100%; padding: 12px; border: 1px solid rgba(0,0,0,0.28); border-radius: 8px; box-sizing: border-box; font-size: 15px; background: rgba(255, 255, 255, 0.86); color: #000; font-weight: 600; transition: 0.2s; }
+    input:focus, select:focus { border-color: #1b5e20; background: rgba(255, 255, 255, 0.98); outline: none; box-shadow: 0 0 0 3px rgba(27, 94, 32, 0.28); }
+    .lgpd { display: flex; align-items: flex-start; gap: 10px; margin-top: 20px; background: rgba(255, 255, 255, 0.82); border: 1px solid rgba(27, 94, 32, 0.45); padding: 12px; border-radius: 8px; font-size: 12px; line-height: 1.4; color: #000; font-weight: 600; }
+    .lgpd input { width: auto; margin-top: 3px; }
+    button, .btn-whats { display: block; width: 100%; background-color: #1b5e20; color: white; padding: 15px; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; margin-top: 25px; cursor: pointer; text-align: center; text-decoration: none; box-sizing: border-box; transition: 0.2s; box-shadow: 0 4px 14px rgba(0,0,0,0.32); }
+    button:hover, .btn-whats:hover { background-color: #144718; }
+    button:disabled { background-color: #9e9e9e; cursor: not-allowed; }
+    .erro { color: #b71c1c; background: rgba(255,255,255,0.94); padding: 6px 10px; border-radius: 6px; font-size: 13px; margin-top: 8px; display: none; font-weight: bold; }
+    #telaSucesso { display: none; text-align: center; background: rgba(255,255,255,0.92); border-radius: 12px; padding: 22px; }
   </style>
 </head>
 <body>
   <div class="container">
-    <h1>Declarações de Dados Cadastrais Preenchidas - Setor de Tributos - Quilombo - SC</h1>
-
-    <div id="bannerErro" class="banner erro" role="alert"></div>
-    <div id="bannerInfo" class="banner info" role="status"></div>
-
-    <div id="telaLogin" class="login-box">
-      <input id="inputSenha" type="password" placeholder="Digite a senha do painel" autocomplete="current-password" />
-      <button id="btnEntrar" type="button">Entrar</button>
-    </div>
-
-    <div id="telaPainel" class="hidden">
-      <div class="toolbar">
-        <input id="inputBusca" type="search" placeholder="Buscar por nome, CPF ou CNPJ" />
-        <button id="btnAtualizar" type="button">Atualizar</button>
-        <button id="btnToggleSelecao" type="button" class="secondary">Selecionar arquivos</button>
-        <button id="btnSair" type="button" class="secondary">Sair</button>
+    <h2>Setor de Tributos — Quilombo/SC</h2>
+    <p class="sub">Declaração Eletrônica de Dados Cadastrais</p>
+    <form id="meuForm" onsubmit="enviarDados(event)">
+      <label>O atendimento é para: *</label>
+      <select id="tipo" onchange="mudarTipo()" required>
+        <option value="Pessoa Física">Pessoa Física (CPF)</option>
+        <option value="Empresa">Empresa / Pessoa Jurídica (CNPJ)</option>
+      </select>
+      <label id="lblNome">Nome completo: *</label>
+      <input type="text" id="nome" required placeholder="Digite o nome completo">
+      <label id="lblDoc">CPF (somente os 11 números): *</label>
+      <input type="text" id="documento" maxlength="11" required placeholder="Ex: 09877755544" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+      <div id="erroDoc" class="erro"></div>
+      <div id="campoNasc">
+        <label>Data de nascimento: *</label>
+        <input type="text" id="nascimento" maxlength="10" required placeholder="DD/MM/AAAA" oninput="mascaraData(this)">
       </div>
-
-      <div class="meta-row">
-        <span id="contadorArquivos">0 PDF(s) encontrado(s)</span>
+      <label>Endereço completo (rua, número, bairro, cidade, estado): *</label>
+      <input type="text" id="endereco" required placeholder="Ex: Rua Principal, 100, Centro, Quilombo/SC">
+      <label>WhatsApp (com DDD, somente números): *</label>
+      <input type="text" id="whatsapp" maxlength="11" required placeholder="Ex: 49999998888" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+      <label>E-mail: *</label>
+      <input type="email" id="email" required placeholder="seuemail@exemplo.com">
+      <div id="blocoLgpd" class="lgpd">
+        <input type="checkbox" id="lgpd" required>
+        <label for="lgpd" style="margin:0; font-weight:600; text-shadow:none;">Declaro que as informações prestadas são verdadeiras e autorizo o uso dos meus dados pessoais pela Prefeitura Municipal de Quilombo/SC exclusivamente para fins de cadastro e atendimento administrativo/tributário no Setor de Tributos, em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).</label>
       </div>
-
-      <div id="barraLote" class="batch-bar">
-        <div id="contadorSelecionados">0 arquivo(s) selecionado(s)</div>
-        <div class="batch-actions">
-          <button id="btnMarcarTodos" type="button">Marcar todos</button>
-          <button id="btnLimpar" type="button" class="secondary">Limpar</button>
-          <button id="btnBaixarSelecionados" type="button">⬇ Baixar arquivos</button>
-          <button id="btnExcluirSelecionados" type="button" class="danger">🗑 Excluir selecionados</button>
-        </div>
-      </div>
-
-      <div id="listaArquivos" class="list"></div>
+      <div id="erroGeral" class="erro"></div>
+      <button type="submit" id="btnEnviar">Registrar Dados</button>
+    </form>
+    <div id="telaSucesso">
+      <h3 style="color:#1b5e20; font-size: 20px;">✅ Cadastro Registrado com Sucesso!</h3>
+      <p style="font-size: 16px; color: #222; font-weight: 500; margin: 18px 0;">Agora, <strong>clique no botão verde abaixo</strong> para enviar seu código de autenticação no WhatsApp e iniciar seu atendimento:</p>
+      <a id="linkBtnWhats" href="#" target="_top" class="btn-whats" style="background-color:#25D366; font-size: 18px; padding: 18px;">📲 Enviar Código no WhatsApp</a>
     </div>
   </div>
-
   <script>
-    const URL_API_PDF = "https://script.google.com/macros/s/AKfycby6dPL7FFurBefwKi8TDQgWYYp10efFgHEG1PR3heTemf2HbSrRM8WjAmY9vk9q6XAh/exec";
-    const TAMANHO_LOTE_EXCLUSAO = 15;
+    const URL_API_SCRIPT = "https://script.google.com/macros/s/AKfycbyUS2JM9vXjKnC93wymB7yCIRGy6tiO1Zvmk6kiPtiJ9TOTBdGCx-PWltAk1zmji_KX1g/exec";
 
-    let senhaAtual = "";
-    let arquivosCache = [];
-    let selecionados = new Set();
-    let modoSelecao = false;
-
-    const el = {
-      bannerErro: document.getElementById("bannerErro"),
-      bannerInfo: document.getElementById("bannerInfo"),
-      telaLogin: document.getElementById("telaLogin"),
-      telaPainel: document.getElementById("telaPainel"),
-      inputSenha: document.getElementById("inputSenha"),
-      btnEntrar: document.getElementById("btnEntrar"),
-      inputBusca: document.getElementById("inputBusca"),
-      btnAtualizar: document.getElementById("btnAtualizar"),
-      btnToggleSelecao: document.getElementById("btnToggleSelecao"),
-      btnSair: document.getElementById("btnSair"),
-      contadorArquivos: document.getElementById("contadorArquivos"),
-      barraLote: document.getElementById("barraLote"),
-      contadorSelecionados: document.getElementById("contadorSelecionados"),
-      btnMarcarTodos: document.getElementById("btnMarcarTodos"),
-      btnLimpar: document.getElementById("btnLimpar"),
-      btnBaixarSelecionados: document.getElementById("btnBaixarSelecionados"),
-      btnExcluirSelecionados: document.getElementById("btnExcluirSelecionados"),
-      listaArquivos: document.getElementById("listaArquivos")
-    };
-
-    function mostrarErro(msg) {
-      el.bannerErro.textContent = msg;
-      el.bannerErro.classList.add("visivel");
-    }
-
-    function limparErro() {
-      el.bannerErro.textContent = "";
-      el.bannerErro.classList.remove("visivel");
-    }
-
-    function mostrarInfo(msg) {
-      el.bannerInfo.textContent = msg;
-      el.bannerInfo.classList.add("visivel");
-    }
-
-    function limparInfo() {
-      el.bannerInfo.textContent = "";
-      el.bannerInfo.classList.remove("visivel");
-    }
-
-    async function chamarApi(payload) {
-      const resp = await fetch(URL_API_PDF, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload)
-      });
-      const texto = await resp.text();
-      try {
-        return JSON.parse(texto);
-      } catch (_) {
-        throw new Error("Resposta inválida do servidor.");
-      }
-    }
-
-    function arquivosFiltrados() {
-      const termo = el.inputBusca.value.trim().toLowerCase();
-      if (!termo) return arquivosCache;
-      const digitos = termo.replace(/\D/g, "");
-      return arquivosCache.filter(arq => {
-        const nomeLower = String(arq.nome || "").toLowerCase();
-        const nomeDigitos = nomeLower.replace(/\D/g, "");
-        return nomeLower.includes(termo) || (digitos && nomeDigitos.includes(digitos));
-      });
-    }
-
-    function atualizarContadorSelecao() {
-      el.contadorSelecionados.textContent = `${selecionados.size} arquivo(s) selecionado(s)`;
-      el.btnBaixarSelecionados.disabled = selecionados.size === 0;
-      el.btnExcluirSelecionados.disabled = selecionados.size === 0;
-    }
-
-    function renderizarLista() {
-      const lista = arquivosFiltrados();
-      el.contadorArquivos.textContent = `${lista.length} PDF(s) encontrado(s)`;
-      el.listaArquivos.innerHTML = "";
-
-      for (const arq of lista) {
-        const marcado = selecionados.has(arq.id);
-        const card = document.createElement("div");
-        card.className = "item" + (marcado ? " selecionado" : "");
-
-        const left = document.createElement("div");
-        left.className = "item-left";
-
-        const chk = document.createElement("span");
-        chk.className = "chk";
-        chk.textContent = marcado ? "✓" : "";
-        chk.addEventListener("click", () => alternarSelecao(arq.id));
-
-        const info = document.createElement("div");
-        info.className = "item-info";
-
-        const nome = document.createElement("div");
-        nome.className = "item-nome";
-        nome.textContent = arq.nome;
-
-        const meta = document.createElement("div");
-        meta.className = "item-meta";
-        meta.textContent = `Atualizado: ${arq.atualizadoEm || "-"} • ${arq.tamanhoKb || 0} KB`;
-
-        info.append(nome, meta);
-        left.append(chk, info);
-
-        const actions = document.createElement("div");
-        actions.className = "item-actions";
-
-        const btnAbrir = document.createElement("button");
-        btnAbrir.type = "button";
-        btnAbrir.textContent = "◉ Abrir";
-        btnAbrir.addEventListener("click", () => baixarArquivo(arq, true));
-
-        const btnBaixar = document.createElement("button");
-        btnBaixar.type = "button";
-        btnBaixar.textContent = "⬇ Baixar";
-        btnBaixar.addEventListener("click", () => baixarArquivo(arq, false));
-
-        actions.append(btnAbrir, btnBaixar);
-        card.append(left, actions);
-        el.listaArquivos.appendChild(card);
-      }
-
-      atualizarContadorSelecao();
-    }
-
-    function alternarSelecao(id) {
-      if (selecionados.has(id)) selecionados.delete(id);
-      else selecionados.add(id);
-      renderizarLista();
-    }
-
-    function definirModoSelecao(ativo) {
-      modoSelecao = ativo;
-      document.body.classList.toggle("modo-selecao", ativo);
-      el.barraLote.classList.toggle("ativo", ativo);
-      el.btnToggleSelecao.textContent = ativo ? "✕ Cancelar seleção" : "Selecionar arquivos";
-      if (!ativo) {
-        selecionados.clear();
-        renderizarLista();
-      }
-    }
-
-    function base64ParaBlob(base64, mime = "application/pdf") {
-      const bin = atob(base64);
-      const bytes = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      return new Blob([bytes], { type: mime });
-    }
-
-    async function baixarArquivo(arq, abrirEmNovaAba = false) {
-      limparErro();
-      mostrarInfo(`Preparando ${arq.nome}...`);
-      try {
-        const res = await chamarApi({ acao: "baixar", senha: senhaAtual, id: arq.id });
-        if (!res.ok || !res.base64) throw new Error(res.erro || "Falha ao baixar PDF.");
-
-        const blob = base64ParaBlob(res.base64, "application/pdf");
-        const url = URL.createObjectURL(blob);
-
-        if (abrirEmNovaAba) {
-          window.open(url, "_blank", "noopener");
-        } else {
-          const a = document.createElement("a");
-          a.href = url;
-          a.download = res.nome || arq.nome;
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-        }
-        setTimeout(() => URL.revokeObjectURL(url), 15000);
-        limparInfo();
-      } catch (err) {
-        limparInfo();
-        mostrarErro(err.message || "Erro ao baixar arquivo.");
-      }
-    }
-
-    async function carregarArquivos() {
-      limparErro();
-      mostrarInfo("Carregando PDFs...");
-      try {
-        const res = await chamarApi({ acao: "listar", senha: senhaAtual });
-        if (!res.ok) throw new Error(res.erro || "Falha ao listar arquivos.");
-        arquivosCache = Array.isArray(res.arquivos) ? res.arquivos : [];
-        const idsValidos = new Set(arquivosCache.map(a => a.id));
-        for (const id of Array.from(selecionados)) {
-          if (!idsValidos.has(id)) selecionados.delete(id);
-        }
-        limparInfo();
-        renderizarLista();
-      } catch (err) {
-        limparInfo();
-        mostrarErro(err.message || "Erro ao carregar arquivos.");
-      }
-    }
-
-    async function excluirSelecionados() {
-      const marcados = arquivosCache.filter(a => selecionados.has(a.id));
-      if (!marcados.length) return;
-
-      const confirmou = window.confirm(
-        `Mover ${marcados.length} arquivo(s) selecionado(s) para a lixeira do Drive e remover os registros correspondentes da planilha "Respostas Web"?`
-      );
-      if (!confirmou) return;
-
-      limparErro();
-      const removidosTotal = [];
-      const falhasTotal = [];
-
-      for (let i = 0; i < marcados.length; i += TAMANHO_LOTE_EXCLUSAO) {
-        const fatia = marcados.slice(i, i + TAMANHO_LOTE_EXCLUSAO);
-        mostrarInfo(`Excluindo ${fatia.length} de ${marcados.length} arquivo(s) no Drive e na planilha...`);
-
-        try {
-          const res = await chamarApi({
-            acao: "excluir",
-            senha: senhaAtual,
-            ids: fatia.map(a => a.id),
-            nomes: fatia.map(a => a.nome)
-          });
-          if (!res.ok) throw new Error(res.erro || "Falha na exclusão.");
-          if (Array.isArray(res.removidos)) removidosTotal.push(...res.removidos);
-          if (Array.isArray(res.falhas)) falhasTotal.push(...res.falhas);
-        } catch (err) {
-          falhasTotal.push(...fatia.map(a => ({ id: a.id, nome: a.nome, motivo: err.message })));
-        }
-      }
-
-      for (const id of removidosTotal) selecionados.delete(id);
-      await carregarArquivos();
-
-      if (falhasTotal.length) {
-        mostrarErro(`${removidosTotal.length} excluído(s), mas ${falhasTotal.length} falharam.`);
+    function mudarTipo() {
+      const tipo = document.getElementById("tipo").value;
+      const docInput = document.getElementById("documento");
+      docInput.value = "";
+      document.getElementById("erroDoc").style.display = "none";
+      if (tipo === "Empresa") {
+        document.getElementById("lblNome").innerText = "Razão Social / Nome da Empresa: *";
+        document.getElementById("nome").placeholder = "Digite a Razão Social";
+        document.getElementById("lblDoc").innerText = "CNPJ (somente os 14 números): *";
+        docInput.maxLength = 14;
+        docInput.placeholder = "Ex: 12345678000199";
+        document.getElementById("campoNasc").style.display = "none";
+        document.getElementById("nascimento").required = false;
+        document.getElementById("blocoLgpd").style.display = "none";
+        document.getElementById("lgpd").required = false;
       } else {
-        mostrarInfo(`${removidosTotal.length} arquivo(s) excluído(s) do Drive e da planilha.`);
+        document.getElementById("lblNome").innerText = "Nome completo: *";
+        document.getElementById("nome").placeholder = "Digite o nome completo";
+        document.getElementById("lblDoc").innerText = "CPF (somente os 11 números): *";
+        docInput.maxLength = 11;
+        docInput.placeholder = "Ex: 09877755544";
+        document.getElementById("campoNasc").style.display = "block";
+        document.getElementById("nascimento").required = true;
+        document.getElementById("blocoLgpd").style.display = "flex";
+        document.getElementById("lgpd").required = true;
       }
     }
-
-    el.btnEntrar.addEventListener("click", async () => {
-      const senha = el.inputSenha.value.trim();
-      if (!senha) return mostrarErro("Informe a senha do painel.");
-      senhaAtual = senha;
-      el.btnEntrar.disabled = true;
-      await carregarArquivos();
-      el.btnEntrar.disabled = false;
-      if (!el.bannerErro.textContent) {
-        el.telaLogin.classList.add("hidden");
-        el.telaPainel.classList.remove("hidden");
+    function mascaraData(campo) {
+      let v = campo.value.replace(/\D/g, '');
+      if (v.length >= 2) v = v.replace(/^(\d{2})(\d)/, '$1/$2');
+      if (v.length >= 5) v = v.replace(/^(\d{2})\/(\d{2})(\d)/, '$1/$2/$3');
+      campo.value = v;
+    }
+    async function enviarDados(e) {
+      e.preventDefault();
+      const tipo = document.getElementById("tipo").value;
+      const doc = document.getElementById("documento").value;
+      const erroDoc = document.getElementById("erroDoc");
+      const erroGeral = document.getElementById("erroGeral");
+      erroDoc.style.display = "none";
+      erroGeral.style.display = "none";
+      if (tipo === "Pessoa Física" && doc.length !== 11) {
+        erroDoc.innerText = "O CPF deve conter exatamente 11 números.";
+        erroDoc.style.display = "block";
+        return;
       }
-    });
-
-    el.inputSenha.addEventListener("keydown", e => {
-      if (e.key === "Enter") el.btnEntrar.click();
-    });
-
-    el.inputBusca.addEventListener("input", renderizarLista);
-    el.btnAtualizar.addEventListener("click", carregarArquivos);
-    el.btnToggleSelecao.addEventListener("click", () => definirModoSelecao(!modoSelecao));
-
-    el.btnMarcarTodos.addEventListener("click", () => {
-      for (const arq of arquivosFiltrados()) selecionados.add(arq.id);
-      renderizarLista();
-    });
-
-    el.btnLimpar.addEventListener("click", () => {
-      selecionados.clear();
-      renderizarLista();
-    });
-
-    el.btnBaixarSelecionados.addEventListener("click", async () => {
-      const marcados = arquivosCache.filter(a => selecionados.has(a.id));
-      for (const arq of marcados) {
-        await baixarArquivo(arq, false);
+      if (tipo === "Empresa" && doc.length !== 14) {
+        erroDoc.innerText = "O CNPJ deve conter exatamente 14 números.";
+        erroDoc.style.display = "block";
+        return;
       }
-    });
+      const btn = document.getElementById("btnEnviar");
+      btn.disabled = true;
+      btn.innerText = "Registrando cadastro...";
+      const dados = {
+        tipo: tipo,
+        nome: document.getElementById("nome").value,
+        documento: doc,
+        nascimento: document.getElementById("nascimento").value,
+        endereco: document.getElementById("endereco").value,
+        whatsapp: document.getElementById("whatsapp").value,
+        email: document.getElementById("email").value
+      };
 
-    el.btnExcluirSelecionados.addEventListener("click", excluirSelecionados);
-
-    el.btnSair.addEventListener("click", () => {
-      senhaAtual = "";
-      arquivosCache = [];
-      selecionados.clear();
-      definirModoSelecao(false);
-      el.inputSenha.value = "";
-      el.telaPainel.classList.add("hidden");
-      el.telaLogin.classList.remove("hidden");
-      limparErro();
-      limparInfo();
-    });
+      try {
+        const resposta = await fetch(URL_API_SCRIPT, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(dados)
+        });
+        const resultado = await resposta.json();
+        if (!resultado.linkWhats) {
+          throw new Error(resultado.erro || "Link do WhatsApp não retornado.");
+        }
+        document.getElementById("meuForm").style.display = "none";
+        document.getElementById("telaSucesso").style.display = "block";
+        document.getElementById("linkBtnWhats").href = resultado.linkWhats;
+      } catch (err) {
+        btn.disabled = false;
+        btn.innerText = "Registrar Dados";
+        erroGeral.innerText = "Erro técnico: " + err.message;
+        erroGeral.style.display = "block";
+      }
+    }
   </script>
 </body>
 </html>
