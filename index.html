@@ -119,17 +119,70 @@
     function mostrarErro(msg) { const el = document.getElementById("erro"); el.innerText = msg; el.style.display = msg ? "block" : "none"; }
     function mostrarStatusLote() {}
 
-    function chamarJsonp(params) {
+    function parseJsonpOuJson(texto) {
+      const limpo = String(texto || "").trim();
+      const match = limpo.match(/^[a-zA-Z0-9_$.]+\(([\s\S]*)\);?\s*$/);
+      return JSON.parse(match ? match[1] : limpo);
+    }
+
+    function chamarJsonp(params, tentativa = 1) {
       return new Promise((resolve, reject) => {
         const cb = "cbPainel_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
         const script = document.createElement("script");
-        const timer = setTimeout(() => { limpar(); reject(new Error("Tempo esgotado ao conectar.")); }, 20000);
-        function limpar() { clearTimeout(timer); delete window[cb]; if (script.parentNode) script.parentNode.removeChild(script); }
-        window[cb] = (dados) => { limpar(); resolve(dados); };
-        script.onerror = () => { limpar(); reject(new Error("Falha ao carregar script do Apps Script.")); };
-        const qs = new URLSearchParams({ ...params, callback: cb });
+        let concluido = false;
+
+        const timer = setTimeout(() => {
+          if (concluido) return;
+          concluido = true;
+          limpar();
+          if (tentativa < 2) {
+            resolve(chamarJsonp(params, tentativa + 1));
+          } else {
+            reject(new Error("Tempo esgotado ao conectar ao Apps Script."));
+          }
+        }, 15000);
+
+        function limpar() {
+          clearTimeout(timer);
+          try { delete window[cb]; } catch (_) { window[cb] = undefined; }
+          if (script.parentNode) script.parentNode.removeChild(script);
+        }
+
+        window[cb] = (dados) => {
+          if (concluido) return;
+          concluido = true;
+          limpar();
+          resolve(dados);
+        };
+
+        script.async = true;
+        script.referrerPolicy = "no-referrer";
+        script.onerror = async () => {
+          if (concluido) return;
+          concluido = true;
+          limpar();
+
+          if (params.acao === "listar" && tentativa < 2) {
+            try {
+              const qsFetch = new URLSearchParams({ ...params, _ts: Date.now() });
+              const res = await fetch(URL_API_PDF + "?" + qsFetch.toString(), {
+                method: "GET",
+                cache: "no-store",
+                credentials: "omit",
+                redirect: "follow"
+              });
+              const txt = await res.text();
+              resolve(parseJsonpOuJson(txt));
+              return;
+            } catch (_) {}
+          }
+
+          reject(new Error("Bloqueio ou falha ao carregar script do Apps Script (verifique Edge/extensões/rede)."));
+        };
+
+        const qs = new URLSearchParams({ ...params, callback: cb, _ts: Date.now() });
         script.src = URL_API_PDF + "?" + qs.toString();
-        document.body.appendChild(script);
+        (document.head || document.body).appendChild(script);
       });
     }
 
@@ -138,12 +191,12 @@
       try {
         const res = await fetch(URL_API_PDF, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload), keepalive: true });
         const texto = await res.text();
-        return JSON.parse(texto);
+        return parseJsonpOuJson(texto);
       } catch (_) {
         const params = { acao: payload.acao, senha: payload.senha };
         if (payload.id) params.id = payload.id;
         if (payload.ids) params.ids = payload.ids.join(",");
-        if (payload.nomes) params.nomes = encodeURIComponent(JSON.stringify(payload.nomes));
+        if (payload.nomes) params.nomes = JSON.stringify(payload.nomes).slice(0, 1500);
         return await chamarJsonp(params);
       }
     }
