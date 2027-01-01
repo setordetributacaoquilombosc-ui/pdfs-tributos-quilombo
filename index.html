@@ -49,6 +49,27 @@
     .meta { font-size: 12px; color: rgba(255, 255, 255, 0.90) !important; margin-top: 3px; }
     .acoes { display: flex; gap: 6px; }
     .vazio { text-align: center; color: rgba(255, 255, 255, 0.92); padding: 16px; font-weight: 600; font-size: 13.5px; }
+
+    @media (max-width: 600px) {
+      html, body {
+        overflow-x: hidden;
+        max-width: 100%;
+      }
+      #caixaPrincipal, #caixaPrincipal.logado {
+        padding: 16px 12px !important;
+      }
+      .barra-selecao-acoes {
+        flex-wrap: wrap !important;
+        gap: 6px !important;
+      }
+      .barra-selecao-acoes .btn-mini {
+        flex: 1 1 calc(50% - 3px) !important;
+        min-width: 0 !important;
+        white-space: normal !important;
+        line-height: 1.2 !important;
+        padding: 7px 6px !important;
+      }
+    }
   </style>
 </head>
 <body>
