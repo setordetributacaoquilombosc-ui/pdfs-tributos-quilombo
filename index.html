@@ -6,367 +6,127 @@
   <link rel="icon" href="data:,">
   <title>Declarações Eletrônicas de Dados Cadastrais Preenchidas - Setor de Tributação - Prefeitura de Quilombo/SC</title>
   <style>
-    html, body {
-      margin: 0;
-      padding: 0;
-      min-height: 100dvh;
-      background-color: #047957;
-      color: #ffffff;
-      font-family: 'Segoe UI', Arial, sans-serif;
-      font-weight: 400;
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .container {
-      width: 100%;
-      min-height: 100dvh;
-      margin: 0 auto;
-      background-color: #047957;
-      padding: 0 clamp(12px, 3vw, 28px) 64px;
-      box-sizing: border-box;
-    }
-    .topo-onda {
-      width: 100%;
-      max-width: 740px;
-      margin: 0 auto 6px;
-      background: #ffffff;
-      border-bottom-left-radius: 16px;
-      border-bottom-right-radius: 16px;
-      overflow: hidden;
-    }
-    .logo-topo {
-      width: 100%;
-      height: clamp(92px, 13vw, 138px);
-      padding: 0 14px;
-      box-sizing: border-box;
-      background: #ffffff;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      overflow: hidden;
-    }
-    .logo-topo img {
-      display: block;
-      width: 100%;
-      height: auto;
-      margin: -18% 0;
-      object-fit: contain;
-    }
-    .onda-svg {
-      display: block;
-      width: 100%;
-      height: clamp(30px, 5vw, 42px);
-      margin-top: -1px;
-      background: #ffffff;
-    }
-    #caixaPrincipal, #caixaPrincipal.logado {
-      position: relative;
-      z-index: 2;
-      max-width: 720px;
-      width: 100%;
-      margin: 18px auto 0;
-      background: #047957;
-      padding: 0;
-      color: #ffffff;
-      box-sizing: border-box;
-    }
-    #caixaPrincipal h2 {
-      color: #ffffff;
-      text-align: justify;
-      text-align-last: center;
-      margin: 0 0 18px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.28);
-      font-family: inherit;
-      font-size: clamp(16px, 3.6vw, 22px);
-      line-height: 1.3;
-      font-weight: 400;
-    }
-    .linha-login {
-      display: flex;
-      gap: 8px;
-      justify-content: center;
-      align-items: center;
-      flex-wrap: wrap;
-      margin-bottom: 8px;
-    }
-    .campo-senha {
-      position: relative;
-      display: flex;
-      align-items: center;
-      width: 260px;
-      max-width: 100%;
-    }
-    .campo-senha input {
-      width: 100%;
-      padding: 12px 42px 12px 12px;
-      border-radius: 8px;
-      font-size: 15px;
-      box-sizing: border-box;
-    }
-    .btn-olho {
-      position: absolute;
-      right: 6px;
-      z-index: 3;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: transparent !important;
-      border: none !important;
-      padding: 5px !important;
-      margin: 0 !important;
-      line-height: 1;
-      cursor: pointer;
-      color: #000000 !important;
-      box-shadow: none !important;
-      transform: none !important;
-    }
-    .btn-olho:hover,
-    .btn-olho:focus-visible,
-    .btn-olho:active {
-      background: rgba(0, 0, 0, 0.08) !important;
-      border-radius: 6px;
-      box-shadow: none !important;
-      transform: none !important;
-    }
-    .btn-olho svg {
-      width: 18px;
-      height: 18px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      pointer-events: none;
-    }
-    .linha {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    .linha input {
-      width: 100%;
-      padding: 12px;
-      border-radius: 8px;
-      font-size: 15px;
-      box-sizing: border-box;
-    }
-    .linha-botoes {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-    }
-    .barra-selecao {
-      display: none;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 12px;
-      padding: 12px;
-      border-radius: 10px;
-      background: #f2f5f3;
-      border: 1px solid rgba(0, 0, 0, 0.25);
-      font-size: 13px;
-      font-weight: 400;
-      color: #000000;
-    }
+    html { margin: 0; background-color: #047957; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; font-weight: 400; background-color: #047957; margin: 0; padding: 25px 15px; color: #fff; position: relative; min-height: 100dvh; box-sizing: border-box; }
+    #bg-layer { display: none; position: fixed; inset: 0; width: 100%; height: 100dvh; background: linear-gradient(180deg, #e7efe7 0%, #c8dac8 100%); z-index: 0; pointer-events: none; overflow: hidden; }
+    .topo-onda { width: 100%; max-width: 740px; margin: 0 auto 14px; background: #ffffff; border-bottom-left-radius: 16px; border-bottom-right-radius: 16px; overflow: hidden; box-shadow: 0 12px 36px rgba(0,0,0,0.35); }
+    .logo-topo { width: 100%; height: clamp(92px, 13vw, 138px); padding: 0 14px; box-sizing: border-box; background: #ffffff; display: flex; justify-content: center; align-items: center; overflow: hidden; }
+    .logo-topo img { display: block; width: 100%; height: auto; margin: -18% 0; object-fit: contain; }
+    .onda-svg { display: block; width: 100%; height: clamp(30px, 5vw, 42px); margin-top: -1px; background: #ffffff; }
+    #caixaPrincipal, #caixaPrincipal.logado { position: relative; z-index: 2; max-width: 560px !important; width: 100% !important; margin: 0 auto !important; background: rgba(34, 42, 36, 0.78) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; padding: 22px 20px !important; border-radius: 16px !important; box-shadow: 0 12px 36px rgba(0,0,0,0.45) !important; border: 1px solid rgba(255,255,255,0.52) !important; border-top: 8px solid #1b5e20 !important; color: #ffffff !important; box-sizing: border-box; }
+    #caixaPrincipal h2 { color: #ffffff !important; text-align: justify; text-align-last: center; margin: 0 0 18px; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.42); font-size: 20px; line-height: 1.3; font-weight: 400; }
+    .linha-login { display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+    .campo-senha { position: relative; display: flex; align-items: center; width: 240px; max-width: 100%; }
+    .campo-senha input { width: 100%; padding: 10px 42px 10px 12px; border-radius: 8px; font-size: 14.5px; box-sizing: border-box; }
+    .btn-olho { position: absolute; right: 6px; z-index: 3; display: inline-flex; align-items: center; justify-content: center; background: transparent !important; border: none !important; padding: 5px !important; line-height: 1; cursor: pointer; color: #000000 !important; box-shadow: none !important; transform: none !important; }
+    .btn-olho:hover, .btn-olho:focus-visible, .btn-olho:active { background: rgba(0, 0, 0, 0.12) !important; border-radius: 6px; box-shadow: none !important; transform: none !important; }
+    .btn-olho svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+    .linha { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+    .linha input { width: 100%; padding: 10px 12px; border-radius: 8px; font-size: 14.5px; box-sizing: border-box; }
+    .linha-botoes { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; align-items: center; }
+    .barra-selecao { display: none; flex-direction: column; gap: 8px; margin-bottom: 10px; padding: 10px 12px; border-radius: 10px; background: rgba(235, 240, 236, 0.94); border: 1px solid rgba(27, 94, 32, 0.35); font-size: 12.5px; color: #000; }
     .barra-selecao.ativa { display: flex; }
-    .barra-selecao-acoes {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-    }
-    #loginBox input[type="password"],
-    #loginBox input[type="text"],
-    #painel input[type="text"] {
-      -webkit-appearance: none;
-      appearance: none;
-      background: #f2f5f3;
-      border: 1px solid rgba(0, 0, 0, 0.25);
-      color: #000000;
-      font-family: inherit;
-      font-weight: 400;
-      outline: none;
-      transition: 0.2s;
-    }
+    .barra-selecao-acoes { display: flex; gap: 5px; flex-wrap: nowrap; align-items: center; width: 100%; }
+    .btn-mini { padding: 6px 8px !important; font-size: 11.5px !important; border-radius: 6px !important; flex: 1 1 auto; text-align: center; }
+    #loginBox input[type="password"], #loginBox input[type="text"], #painel input[type="text"] { -webkit-appearance: none; appearance: none; background: rgba(242, 245, 243, 0.95) !important; background-color: rgba(242, 245, 243, 0.95) !important; border: 1px solid rgba(0, 0, 0, 0.32) !important; color: #000000 !important; text-shadow: none !important; font-weight: 400; outline: none; }
     #loginBox input::-ms-reveal, #loginBox input::-ms-clear { display: none; }
-    #loginBox input::placeholder, #painel input::placeholder { color: rgba(0, 0, 0, 0.6); font-weight: 400; }
-    #loginBox input:focus, #painel input:focus { background: #ffffff; border-color: #2989d8; }
-    input:-webkit-autofill, input:-webkit-autofill:focus {
-      -webkit-box-shadow: 0 0 0 1000px #f2f5f3 inset !important;
-      -webkit-text-fill-color: #000000 !important;
-    }
-    button {
-      position: relative;
-      z-index: 2;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: fit-content;
-      max-width: 100%;
-      padding: 12px 22px;
-      background-color: #ed1a4e;
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 14.5px;
-      font-weight: 400;
-      border: 1px solid #9e0b30;
-      border-radius: 10px;
-      box-shadow:
-        0 6px 0 #8a0828,
-        0 14px 22px rgba(0, 0, 0, 0.35),
-        inset 0 1px 0 rgba(255, 255, 255, 0.32);
-      cursor: pointer;
-      touch-action: manipulation;
-      white-space: nowrap;
-      box-sizing: border-box;
-      transform: translateY(0);
-      transition: transform 0.1s ease, box-shadow 0.1s ease;
-    }
-    button:hover:not(:disabled),
-    button:focus-visible:not(:disabled) {
-      background-color: #ed1a4e;
-      transform: translateY(-1px);
-      box-shadow:
-        0 7px 0 #8a0828,
-        0 16px 26px rgba(0, 0, 0, 0.4),
-        inset 0 1px 0 rgba(255, 255, 255, 0.42);
-      outline: none;
-    }
-    button:active:not(:disabled) {
-      background-color: #ed1a4e;
-      transform: translateY(5px);
-      box-shadow:
-        0 1px 0 #8a0828,
-        0 4px 8px rgba(0, 0, 0, 0.28),
-        inset 0 2px 4px rgba(0, 0, 0, 0.28);
-    }
-    button:disabled {
-      background-color: #ed1a4e;
-      color: #ffe6ec;
-      opacity: 0.72;
-      box-shadow: 0 2px 0 #8a0828;
-      transform: translateY(4px);
-      cursor: not-allowed;
-    }
-    .btn-sec { padding: 10px 16px; font-size: 13.5px; }
-    .btn-mini { padding: 8px 12px; font-size: 12.5px; }
-    .erro {
-      color: #000000;
-      background: #f2f5f3;
-      border: 1px solid rgba(183, 28, 28, 0.55);
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-weight: 400;
-      display: none;
-      margin-bottom: 14px;
-      font-size: 13.5px;
-      text-align: justify;
-      text-align-last: center;
-    }
+    #loginBox input::placeholder, #painel input::placeholder { color: rgba(0, 0, 0, 0.65); font-weight: 400; }
+    #loginBox input:focus, #painel input:focus { background: rgba(255, 255, 255, 0.99) !important; border-color: #2989d8 !important; box-shadow: 0 0 0 3px rgba(41, 137, 216, 0.25); }
+    input:-webkit-autofill, input:-webkit-autofill:focus { -webkit-box-shadow: 0 0 0 1000px rgba(242, 245, 243, 0.97) inset !important; -webkit-text-fill-color: #000000 !important; transition: background-color 9999s ease-in-out 0s; }
+    button { position: relative; z-index: 2; background-color: #ed1a4e; color: #ffffff; padding: 11px 18px; border: 1px solid #9e0b30; border-radius: 10px; font-family: 'Segoe UI', Arial, sans-serif; font-size: 14px; font-weight: 400; cursor: pointer; touch-action: manipulation; white-space: nowrap; box-shadow: 0 6px 0 #8a0828, 0 14px 22px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.32); transform: translateY(0); transition: transform 0.1s ease, box-shadow 0.1s ease; }
+    button:hover:not(:disabled), button:focus-visible:not(:disabled) { background-color: #ed1a4e; transform: translateY(-1px); box-shadow: 0 7px 0 #8a0828, 0 16px 26px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.42); outline: none; }
+    button:active:not(:disabled) { background-color: #ed1a4e; transform: translateY(5px); box-shadow: 0 1px 0 #8a0828, 0 4px 8px rgba(0, 0, 0, 0.28), inset 0 2px 4px rgba(0, 0, 0, 0.28); }
+    button:disabled { background-color: #ed1a4e; color: #ffe6ec; opacity: 0.72; box-shadow: 0 2px 0 #8a0828; transform: translateY(4px); cursor: not-allowed; }
+    .btn-sec { padding: 9px 14px !important; font-size: 13px !important; }
+    .erro { color: #000000; background: rgba(255, 255, 255, 0.97); border: 1px solid rgba(183, 28, 28, 0.45); padding: 10px 12px; border-radius: 8px; font-weight: 400; display: none; margin-bottom: 14px; font-size: 13.5px; text-align: center; }
     .status-lote { display: none !important; }
     #painel { display: none; }
-    .lista { margin-top: 12px; display: flex; flex-direction: column; gap: 10px; }
-    .item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      background: #f2f5f3;
-      border: 1px solid rgba(0, 0, 0, 0.25);
-      border-radius: 10px;
-      padding: 12px;
-      color: #000000;
-    }
+    .lista { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .item { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; background: rgba(242, 245, 243, 0.94) !important; border: 1px solid rgba(27, 94, 32, 0.35) !important; border-radius: 10px; padding: 10px 12px; color: #000; }
     .item-esq { display: flex; align-items: flex-start; gap: 10px; flex: 1; min-width: 200px; }
     .chk-pdf { display: none; width: 18px; height: 18px; margin-top: 2px; accent-color: #ed1a4e; cursor: pointer; flex-shrink: 0; }
     body.modo-selecao .chk-pdf { display: inline-block; }
-    .nome { font-weight: 400; color: #000000; word-break: break-word; font-size: 14.5px; }
-    .meta { font-size: 12.5px; color: #000000; margin-top: 3px; font-weight: 400; }
-    #contador { color: #ffffff; font-weight: 400; margin-top: 6px; }
+    .nome { font-weight: 400; color: #000000 !important; text-shadow: none !important; word-break: break-word; font-size: 14px; }
+    .meta { font-size: 12px; color: #000000 !important; text-shadow: none !important; margin-top: 3px; font-weight: 400; }
+    #contador { color: #ffffff !important; font-weight: 400; }
     .acoes { display: flex; gap: 6px; }
-    .vazio {
-      text-align: center;
-      color: #000000;
-      background: #f2f5f3;
-      border-radius: 10px;
-      padding: 16px;
-      font-weight: 400;
-      font-size: 13.5px;
-    }
+    .vazio { text-align: center; color: #000000; background: rgba(242, 245, 243, 0.94); border-radius: 10px; padding: 16px; font-weight: 400; font-size: 13.5px; }
 
-    @media (max-width: 640px) {
-      .container { padding: 0 10px 56px; }
-      .topo-onda { max-width: 96vw; border-bottom-left-radius: 12px; border-bottom-right-radius: 12px; margin-bottom: 6px; }
+    @media (max-width: 600px) {
+      html, body {
+        overflow-x: hidden;
+        max-width: 100%;
+      }
+      .topo-onda { max-width: 96vw; border-bottom-left-radius: 12px; border-bottom-right-radius: 12px; }
       .logo-topo { height: clamp(74px, 20vw, 102px); padding: 0 8px; }
       .onda-svg { height: clamp(28px, 7.5vw, 38px); }
-      #caixaPrincipal h2 { font-size: 16px; }
+      #caixaPrincipal, #caixaPrincipal.logado {
+        padding: 16px 12px !important;
+      }
+      .barra-selecao-acoes {
+        flex-wrap: wrap !important;
+        gap: 6px !important;
+      }
       .barra-selecao-acoes .btn-mini {
-        flex: 1 1 calc(50% - 6px);
-        white-space: normal;
-        line-height: 1.25;
+        flex: 1 1 calc(50% - 3px) !important;
+        min-width: 0 !important;
+        white-space: normal !important;
+        line-height: 1.2 !important;
+        padding: 7px 6px !important;
       }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="topo-onda">
-      <div class="logo-topo">
-        <img src="LOGO QUILOMBO" data-ext-idx="0" onerror="var exts=['LOGO QUILOMBO.png','LOGO QUILOMBO.jpg','LOGO QUILOMBO.jpeg','LOGO QUILOMBO.webp'];var i=Number(this.dataset.extIdx||0);if(i<exts.length){this.dataset.extIdx=i+1;this.src=exts[i];}" alt="Município de Quilombo - Terra boa para se viver, água boa para se beber!">
+  <div id="bg-layer" aria-hidden="true"></div>
+  <div class="topo-onda">
+    <div class="logo-topo">
+      <img src="LOGO QUILOMBO" data-ext-idx="0" onerror="var exts=['LOGO QUILOMBO.png','LOGO QUILOMBO.jpg','LOGO QUILOMBO.jpeg','LOGO QUILOMBO.webp'];var i=Number(this.dataset.extIdx||0);if(i<exts.length){this.dataset.extIdx=i+1;this.src=exts[i];}" alt="Município de Quilombo - Terra boa para se viver, água boa para se beber!">
+    </div>
+    <svg class="onda-svg" viewBox="0 0 1200 180" preserveAspectRatio="none" aria-hidden="true">
+      <rect x="0" y="0" width="1200" height="180" fill="#5c93be"></rect>
+      <path d="M0 0 L1200 0 L1200 10 C940 162, 680 176, 440 76 C240 -8, 100 14, 0 56 Z" fill="#ffffff"></path>
+    </svg>
+  </div>
+  <div id="caixaPrincipal">
+    <h2>Declarações Eletrônicas de Dados Cadastrais Preenchidas - Setor de Tributação - Prefeitura de Quilombo/SC</h2>
+
+    <div id="erro" class="erro"></div>
+
+    <div id="loginBox">
+      <div class="linha-login">
+        <div class="campo-senha">
+          <input type="password" id="senha" placeholder="Senha de acesso" autocomplete="current-password" onkeydown="if(event.key==='Enter') entrar()">
+          <button type="button" class="btn-olho" id="btnOlho" aria-label="Mostrar ou ocultar senha" onclick="alternarSenha()">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+          </button>
+        </div>
+        <button type="button" id="btnEntrar" onclick="entrar()">Acessar</button>
       </div>
-      <svg class="onda-svg" viewBox="0 0 1200 180" preserveAspectRatio="none" aria-hidden="true">
-        <rect x="0" y="0" width="1200" height="180" fill="#5c93be"></rect>
-        <path d="M0 0 L1200 0 L1200 10 C940 162, 680 176, 440 76 C240 -8, 100 14, 0 56 Z" fill="#ffffff"></path>
-      </svg>
     </div>
 
-    <div id="caixaPrincipal">
-      <h2>Declarações Eletrônicas de Dados Cadastrais Preenchidas - Setor de Tributação - Prefeitura de Quilombo/SC</h2>
-
-      <div id="erro" class="erro"></div>
-
-      <div id="loginBox">
-        <div class="linha-login">
-          <div class="campo-senha">
-            <input type="password" id="senha" placeholder="Senha de acesso" autocomplete="current-password" onkeydown="if(event.key==='Enter') entrar()">
-            <button type="button" class="btn-olho" id="btnOlho" aria-label="Mostrar ou ocultar senha" onclick="alternarSenha()">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-            </button>
-          </div>
-          <button type="button" id="btnEntrar" onclick="entrar()">Acessar</button>
+    <div id="painel">
+      <div class="linha">
+        <input type="text" id="busca" placeholder="Buscar por nome, razão social, CPF ou CNPJ..." oninput="filtrarDebounced()">
+        <div class="linha-botoes">
+          <button type="button" onclick="carregarLista()">Atualizar</button>
+          <button type="button" class="btn-sec" id="btnSelecionar" onclick="alternarModoSelecao()">Selecionar arquivos</button>
+          <button type="button" class="btn-sec" onclick="sair()">Sair</button>
         </div>
       </div>
 
-      <div id="painel">
-        <div class="linha">
-          <input type="text" id="busca" placeholder="Buscar por nome, razão social, CPF ou CNPJ..." oninput="filtrarDebounced()">
-          <div class="linha-botoes">
-            <button type="button" onclick="carregarLista()">Atualizar</button>
-            <button type="button" class="btn-sec" id="btnSelecionar" onclick="alternarModoSelecao()">Selecionar arquivos</button>
-            <button type="button" class="btn-sec" onclick="sair()">Sair</button>
-          </div>
+      <div id="barraSelecao" class="barra-selecao">
+        <span id="contadorSelecao" class="meta" style="margin:0;">0 selecionado(s)</span>
+        <div class="barra-selecao-acoes">
+          <button type="button" class="btn-mini" onclick="selecionarTodosVisiveis(true)">Marcar todos</button>
+          <button type="button" class="btn-mini" onclick="selecionarTodosVisiveis(false)">Limpar</button>
+          <button type="button" class="btn-mini btn-baixar-sel" id="btnBaixarSelecionados" onclick="baixarSelecionados()" disabled>⬇️ Baixar selecionados</button>
+          <button type="button" class="btn-mini btn-excluir-sel" id="btnExcluirSelecionados" onclick="excluirSelecionados()" disabled>🗑️ Excluir selecionados</button>
         </div>
-
-        <div id="barraSelecao" class="barra-selecao">
-          <span id="contadorSelecao" class="meta" style="margin:0;">0 selecionado(s)</span>
-          <div class="barra-selecao-acoes">
-            <button type="button" class="btn-mini" onclick="selecionarTodosVisiveis(true)">Marcar todos</button>
-            <button type="button" class="btn-mini" onclick="selecionarTodosVisiveis(false)">Limpar</button>
-            <button type="button" class="btn-mini btn-baixar-sel" id="btnBaixarSelecionados" onclick="baixarSelecionados()" disabled>⬇️ Baixar selecionados</button>
-            <button type="button" class="btn-mini btn-excluir-sel" id="btnExcluirSelecionados" onclick="excluirSelecionados()" disabled>🗑️ Excluir selecionados</button>
-          </div>
-        </div>
-
-        <div id="contador" class="meta"></div>
-        <div id="lista" class="lista"></div>
       </div>
+
+      <div id="contador" class="meta"></div>
+      <div id="lista" class="lista"></div>
     </div>
   </div>
 
@@ -523,3 +283,159 @@
       const listaEl = document.getElementById("lista");
       listaEl.innerHTML = '<div class="vazio">Carregando PDF(s)</div>';
       try {
+        const dados = await chamarApi({ acao: "listar", senha: senhaAtual });
+        if (!dados.ok) { mostrarErro(dados.erro || "Falha ao carregar."); listaEl.innerHTML = ""; return false; }
+        todosArquivos = dados.arquivos || [];
+        const idsAtuais = new Set(todosArquivos.map(a => String(a.id)));
+        for (const id of Array.from(selecionadosIds)) if (!idsAtuais.has(id)) selecionadosIds.delete(id);
+        renderizarLista(filtrarArquivos(todosArquivos, termo));
+        return true;
+      } catch (err) {
+        mostrarErro("Erro de conexão: " + err.message); listaEl.innerHTML = ""; return false;
+      }
+    }
+
+    function atualizarContadores() {
+      const totalTela = arquivosVisiveis.length;
+      const marcadosTela = arquivosVisiveis.filter(a => selecionadosIds.has(String(a.id))).length;
+      document.getElementById("contador").innerText = `${totalTela} PDF(s) encontrado(s)`;
+      document.getElementById("contadorSelecao").innerText = `${marcadosTela} selecionado(s)`;
+      document.getElementById("btnBaixarSelecionados").disabled = marcadosTela === 0;
+      document.getElementById("btnExcluirSelecionados").disabled = marcadosTela === 0;
+    }
+
+    function definirModoSelecao(ativo) {
+      modoSelecao = ativo;
+      document.body.classList.toggle("modo-selecao", ativo);
+      document.getElementById("barraSelecao").classList.toggle("ativa", ativo);
+      document.getElementById("btnSelecionar").innerText = ativo ? "Cancelar seleção" : "Selecionar arquivos";
+      if (!ativo) selecionadosIds.clear();
+      renderizarLista(arquivosVisiveis);
+    }
+    function alternarModoSelecao() { definirModoSelecao(!modoSelecao); }
+    function alternarSelecao(id, checked) { const k = String(id); if (checked) selecionadosIds.add(k); else selecionadosIds.delete(k); atualizarContadores(); }
+    function selecionarTodosVisiveis(marcar) { arquivosVisiveis.forEach(a => { const k = String(a.id); if (marcar) selecionadosIds.add(k); else selecionadosIds.delete(k); }); renderizarLista(arquivosVisiveis); }
+
+    function renderizarLista(arquivos) {
+      arquivosVisiveis = arquivos || [];
+      const listaEl = document.getElementById("lista");
+      atualizarContadores();
+      if (!arquivosVisiveis.length) {
+        const termo = document.getElementById("busca").value.trim();
+        listaEl.innerHTML = termo ? '<div class="vazio">Nenhum PDF encontrado para esse filtro.</div>' : "";
+        return;
+      }
+      listaEl.innerHTML = arquivosVisiveis.map(arq => {
+        const docExtra = [arq.cpf, arq.cnpj, arq.documento].filter(Boolean).join(" • ");
+        const checked = selecionadosIds.has(String(arq.id)) ? "checked" : "";
+        return `<div class="item"><div class="item-esq"><input type="checkbox" class="chk-pdf" ${checked} aria-label="Selecionar ${escapeHtml(arq.nome)}" onchange="alternarSelecao('${escapeJs(arq.id)}', this.checked)"><div><div class="nome">${escapeHtml(arq.nome)}</div><div class="meta">Atualizado: ${escapeHtml(arq.atualizadoEm)} • ${arq.tamanhoKb} KB${docExtra ? ` • ${escapeHtml(docExtra)}` : ""}</div></div></div><div class="acoes"><button type="button" class="btn-sec" onclick="abrirPdf('${escapeJs(arq.id)}')">Abrir</button></div></div>`;
+      }).join("");
+    }
+
+    function dispararDownloadBlob(blob, nome) {
+      const url = URL.createObjectURL(blob), a = document.createElement("a");
+      a.href = url; a.download = nome.toLowerCase().endsWith(".pdf") ? nome : nome + ".pdf";
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
+    }
+
+    async function buscarPdfBlob(id) {
+      const dados = await chamarApi({ acao: "baixar", senha: senhaAtual, id });
+      if (!dados.ok || !dados.base64) throw new Error(dados.erro || "Não foi possível obter o PDF.");
+      const bin = atob(dados.base64), bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new Blob([bytes], { type: "application/pdf" });
+    }
+
+    async function abrirPdf(id) {
+      mostrarErro("");
+      try { const blob = await buscarPdfBlob(id); const url = URL.createObjectURL(blob); window.open(url, "_blank"); setTimeout(() => URL.revokeObjectURL(url), 60000); }
+      catch (err) { mostrarErro("Erro ao abrir PDF: " + err.message); }
+    }
+
+    function baixarSelecionados() {
+      mostrarErro("");
+      const alvo = arquivosVisiveis.filter(arq => selecionadosIds.has(String(arq.id)));
+      if (!alvo.length) return mostrarErro("Marque pelo menos um PDF para baixar.");
+      atualizarContadores();
+      setTimeout(async () => {
+        for (let i = 0; i < alvo.length; i++) {
+          const arq = alvo[i];
+          try { dispararDownloadBlob(await buscarPdfBlob(arq.id), arq.nome); } catch (err) { console.error("Falha ao baixar em segundo plano:", arq.nome, err); }
+          if (i < alvo.length - 1) await esperar(350);
+        }
+      }, 0);
+    }
+
+    async function excluirLoteComRetry(fatia, senha) {
+      let ultimoErro = null;
+      for (let tentativa = 1; tentativa <= MAX_TENTATIVAS_LOTE; tentativa++) {
+        try {
+          const res = await chamarApi({
+            acao: "excluir",
+            senha: senha,
+            ids: fatia.map(a => a.id),
+            nomes: fatia.map(a => a.nome)
+          });
+          if (res && res.ok) {
+            if (Array.isArray(res.falhas) && res.falhas.length > 0 && tentativa < MAX_TENTATIVAS_LOTE) {
+              await esperar(600 * tentativa);
+              continue;
+            }
+            return res;
+          }
+          ultimoErro = new Error((res && res.erro) || "Falha na exclusão.");
+        } catch (err) {
+          ultimoErro = err;
+        }
+        if (tentativa < MAX_TENTATIVAS_LOTE) await esperar(600 * tentativa);
+      }
+      throw ultimoErro || new Error("Falha após tentativas.");
+    }
+
+    async function processarFilaExclusao() {
+      if (processandoFilaExclusao) return;
+      processandoFilaExclusao = true;
+      let falhasAcumuladas = 0;
+
+      while (filaExclusao.length > 0) {
+        const trabalho = filaExclusao.shift();
+        for (let i = 0; i < trabalho.itens.length; i += TAMANHO_LOTE_EXCLUSAO) {
+          const fatia = trabalho.itens.slice(i, i + TAMANHO_LOTE_EXCLUSAO);
+          try {
+            const res = await excluirLoteComRetry(fatia, trabalho.senha);
+            if (Array.isArray(res.falhas)) falhasAcumuladas += res.falhas.length;
+          } catch (_) {
+            falhasAcumuladas += fatia.length;
+          }
+          if (i + TAMANHO_LOTE_EXCLUSAO < trabalho.itens.length) {
+            await esperar(INTERVALO_ENTRE_LOTES_MS);
+          }
+        }
+        if (filaExclusao.length > 0) await esperar(INTERVALO_ENTRE_LOTES_MS);
+      }
+
+      processandoFilaExclusao = false;
+      if (falhasAcumuladas > 0) {
+        mostrarErro(`Exclusão em segundo plano com falha em ${falhasAcumuladas} arquivo(s). Clique em Atualizar para conferir.`);
+      }
+    }
+
+    function excluirSelecionados() {
+      mostrarErro("");
+      const alvo = arquivosVisiveis.filter(arq => selecionadosIds.has(String(arq.id)));
+      if (!alvo.length) return mostrarErro("Marque pelo menos um PDF para excluir.");
+
+      const idsAlvo = new Set(alvo.map(a => String(a.id)));
+      for (const id of idsAlvo) selecionadosIds.delete(id);
+      todosArquivos = todosArquivos.filter(a => !idsAlvo.has(String(a.id)));
+      renderizarLista(filtrarArquivos(todosArquivos, document.getElementById("busca").value.trim()));
+
+      filaExclusao.push({ senha: senhaAtual, itens: alvo });
+      setTimeout(() => processarFilaExclusao(), 0);
+    }
+
+    function escapeHtml(s) { return String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
+    function escapeJs(s) { return String(s).replace(/\\/g, "\\\\").replace(/'/g, "\\'"); }
+  </script>
+</body>
+</html>
