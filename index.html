@@ -14,7 +14,8 @@
     .logo-topo img { display: block; width: 100%; height: auto; margin: -18% 0; object-fit: contain; }
     .onda-svg { display: block; width: 100%; height: clamp(30px, 5vw, 42px); margin-top: -1px; background: #ffffff; }
     #caixaPrincipal, #caixaPrincipal.logado { position: relative; z-index: 2; max-width: 560px !important; width: 100% !important; margin: 0 auto !important; background: transparent !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; padding: 22px 20px !important; border-radius: 0 !important; box-shadow: none !important; border: none !important; border-top: none !important; color: #ffffff !important; box-sizing: border-box; }
-    #caixaPrincipal h2 { color: #ffffff !important; text-align: justify; text-align-last: center; margin: 0 0 18px; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.42); font-size: 20px; line-height: 1.3; font-weight: 400; }
+    #caixaPrincipal h2 { color: #ffffff !important; text-align: justify !important; text-align-last: justify !important; margin: 0 0 18px; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.42); font-size: 20px; line-height: 1.35; font-weight: 400; }
+    #caixaPrincipal h2 span { display: block; text-align: justify !important; text-align-last: justify !important; }
     .linha-login { display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
     .campo-senha { position: relative; display: flex; align-items: center; width: 240px; max-width: 100%; }
     .campo-senha input { width: 100%; padding: 10px 42px 10px 12px; border-radius: 8px; font-size: 14.5px; box-sizing: border-box; }
@@ -96,7 +97,11 @@
     </svg>
   </div>
   <div id="caixaPrincipal">
-    <h2>Declarações Eletrônicas de Dados Cadastrais Preenchidas - Setor de Tributação - Prefeitura de Quilombo/SC</h2>
+    <h2>
+      <span>Declarações Eletrônicas de Dados Cadastrais Preenchidas</span>
+      <span>Setor de Tributação</span>
+      <span>Prefeitura de Quilombo/SC</span>
+    </h2>
 
     <div id="erro" class="erro"></div>
 
